@@ -1,0 +1,198 @@
+<?php
+
+use App\Http\Controllers\ChangePasswordController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InfoUserController;
+use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\ResetController;
+use App\Http\Controllers\SessionsController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\Route;
+
+use App\Http\Controllers\{
+	BidangController,
+	KomisiController,
+	PersonaliaController,
+	EvaluasiController,
+	PemasukanController,
+	TahunanController,
+	MingguanController,
+	KodeController,
+	DetailKomisiController,
+	TransaksiController
+};
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+
+Route::group(['middleware' => 'auth'], function () {
+
+	// Index
+	
+	Route::get('/bidang', [BidangController::class, 'index'])->name('bidang');
+	Route::get('/komisi', [KomisiController::class, 'index'])->name('komisi');
+	Route::get('/personalia', [PersonaliaController::class, 'index'])->name('personalia');
+	Route::get('/evaluasi', [EvaluasiController::class, 'index'])->name('evaluasi');
+	Route::get('/keuangan', [PemasukanController::class, 'index'])->name('keuangan');
+	Route::get('/kode', [KodeController::class, 'index'])->name('kode');
+	Route::get('/detail',[DetailKomisiController::class,'index'])->name('detail_komisi');
+
+	// Create
+
+	//RABG
+	Route::get('/keuangan/tambah', [PemasukanController::class, 'tambah'])->name('tambah.pemasukan');
+	Route::post('/keuangan/simpan', [PemasukanController::class, 'simpan'])->name('simpan.pemasukan');
+	 //Transaksi
+	Route::get('transaksi_keuangan/tambah',[PemasukanController::class,'tambahTransaksi'])->name('add.trpemasukan');
+	Route::post('transaksi_keuangan/simpan',[PemasukanController::class,'saveTransaksi'])->name('save.trpemasukan');
+
+	// Kode
+	Route::get('/kode/tambah', [KodeController::class, 'tambah'])->name('tambah.kode');
+	Route::post('/kode/simpan', [KodeController::class, 'simpan'])->name('simpan.kode');
+
+	// Bidang
+	Route::get('/bidang/tambah', [BidangController::class, 'tambah'])->name('tambah.bidang');
+	Route::post('/bidang/simpan', [BidangController::class, 'simpan'])->name('simpan.bidang');
+
+	// Komisi
+	Route::get('/komisi/tambah', [KomisiController::class, 'tambah'])->name('tambah.komisi');
+	Route::post('/komisi/simpan', [KomisiController::class, 'simpan'])->name('simpan.komisi');
+
+	// Personalia
+	Route::get('/personalia/tambah', [PersonaliaController::class, 'tambah'])->name('tambah.personalia');
+	Route::post('/personalia/simpan', [PersonaliaController::class, 'simpan'])->name('simpan.personalia');
+
+	// Evaluasi
+	Route::get('/evaluasi/tambah', [EvaluasiController::class, 'tambah'])->name('tambah.evaluasi');
+	Route::post('/evaluasi/simpan', [EvaluasiController::class, 'simpan'])->name('simpan.evaluasi');
+
+
+	
+	// JS GET
+	Route::get('/get-komisi-name/{id}', [PemasukanController::class, 'getKomisiName'])->name('getKomisiName');
+	Route::get('/get-kode-anggaran', [PemasukanController::class,'getKodeAnggaran'])->name('getKodeAnggaran');
+	Route::get('/get-data-by-kode', [PemasukanController::class, 'getDataByKode'])->name('getDataKode');
+	Route::get('/get-jumlah-masuk-keluar', [PemasukanController::class,'getJumlahMasukKeluar'])->name('getJumlahMasukKeluar');
+	Route::group(['prefix'=>'api'], function(){
+		Route::get('/bidang', [BidangController::class, 'indextable'])->name('api.bidang');
+		Route::get('/komisi', [KomisiController::class, 'indextable'])->name('api.komisi');
+		Route::get('/personalia',[PersonaliaController::class,'indextable'])->name('api.personalia');
+		Route::get('/evaluasi',[EvaluasiController::class,'indextable'])->name('api.evaluasi');
+		Route::get('/keuangan/detail', [PemasukanController::class, 'indexApi'])->name('api.pemasukan');
+		Route::get('/keuangan/transaksi',[PemasukanController::class,'transaksiApi'])->name('api.transaksi');
+		Route::get('/filter/tahunan',[TahunanController::class,'tahunanApi'])->name('api.tahunan');
+		Route::get('/filter/mingguan',[MingguanController::class,'laporan'])->name('api.weekly');
+		Route::get('/kode',[KodeController::class,'indextable'])->name('api.kode');
+		Route::get('/detail/komisi',[DetailKomisiController::class,'indextable'])->name('api.detail.komisi');
+	});
+	// Edit & Hapus
+
+	// Transaksi
+	Route::get('transaksi_keuangan/{id}',[TransaksiController::class,'edit'])->name('edit.transaksi');
+	Route::post('transaksi_keuangan/update',[TransaksiController::class,'update'])->name('submit.trpemasukan');
+	Route::get('/transaksi/delete/{id}', [PemasukanController::class, 'delete'])->name('delete.pemasukan');
+
+
+	// Kode
+	Route::get('/kode/{encryptedId}', [KodeController::class, 'edit'])->name('edit.kode');
+	Route::post('/kode/update', [KodeController::class, 'update'])->name('update.kode');
+	Route::get('/kode/delete/{encryptedId}', [KodeController::class, 'delete'])->name('delete.kode');
+
+	// Bidang
+	Route::get('/bidang/{encryptedId}', [BidangController::class, 'edit'])->name('edit.bidang');
+	Route::post('/bidang/update', [BidangController::class, 'update'])->name('update.bidang');
+	Route::get('/bidang/delete/{encryptedId}', [BidangController::class, 'delete'])->name('delete.bidang');
+
+	// Komisi
+	Route::get('/komisi/{encryptedId}', [KomisiController::class, 'edit'])->name('edit.komisi');
+	Route::post('/komisi/update', [KomisiController::class, 'update'])->name('update.komisi');
+	Route::get('/komisi/delete/{encryptedId}', [KomisiController::class, 'delete'])->name('delete.komisi');
+
+	// Personalia
+	Route::get('/personalia/{encryptedId}', [PersonaliaController::class, 'edit'])->name('edit.personalia');
+	Route::post('/personalia/update', [PersonaliaController::class, 'update'])->name('update.personalia');
+	Route::get('/personalia/delete/{encryptedId}', [PersonaliaController::class, 'delete'])->name('delete.personalia');
+
+	  // Evaluasi
+	Route::get('/evaluasi/{encryptedId}', [EvaluasiController::class, 'edit'])->name('edit.evaluasi');
+	Route::post('/evaluasi/update', [EvaluasiController::class, 'update'])->name('update.evaluasi');
+	Route::get('/evaluasi/delete/{id}', [EvaluasiController::class, 'delete'])->name('delete.evaluasi');
+
+
+	
+
+
+
+
+
+
+    Route::get('/', [HomeController::class, 'home']);
+	Route::get('dashboard', function () {
+		return view('dashboard');
+	})->name('dashboard');
+
+	Route::get('billing', function () {
+		return view('billing');
+	})->name('billing');
+
+	Route::get('profile', function () {
+		return view('profile');
+	})->name('profile');
+
+	Route::get('rtl', function () {
+		return view('rtl');
+	})->name('rtl');
+
+	Route::get('user-management', function () {
+		return view('laravel-examples/user-management');
+	})->name('user-management');
+
+
+
+    Route::get('virtual-reality', function () {
+		return view('virtual-reality');
+	})->name('virtual-reality');
+
+    Route::get('static-sign-in', function () {
+		return view('static-sign-in');
+	})->name('sign-in');
+
+    Route::get('static-sign-up', function () {
+		return view('static-sign-up');
+	})->name('sign-up');
+
+    Route::get('/logout', [SessionsController::class, 'destroy']);
+	Route::get('/user-profile', [InfoUserController::class, 'create']);
+	Route::post('/user-profile', [InfoUserController::class, 'store']);
+    Route::get('/login', function () {
+		return view('dashboard');
+	})->name('sign-up');
+});
+
+
+
+Route::group(['middleware' => 'guest'], function () {
+    Route::get('/register', [RegisterController::class, 'create']);
+    Route::post('/register', [RegisterController::class, 'store']);
+    Route::get('/login', [SessionsController::class, 'create']);
+    Route::post('/session', [SessionsController::class, 'store']);
+	Route::get('/login/forgot-password', [ResetController::class, 'create']);
+	Route::post('/forgot-password', [ResetController::class, 'sendEmail']);
+	Route::get('/reset-password/{token}', [ResetController::class, 'resetPass'])->name('password.reset');
+	Route::post('/reset-password', [ChangePasswordController::class, 'changePassword'])->name('password.update');
+
+});
+
+Route::get('/login', function () {
+    return view('session/login-session');
+})->name('login');
