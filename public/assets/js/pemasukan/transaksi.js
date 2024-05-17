@@ -1,10 +1,5 @@
 $(document).ready(function(){
 
-    // Add Data
-    if (addSuccess) {
-        toastr.success(addSuccess)
-    }
-
 
     // Delete Data
     if (deleteMsg) {
@@ -84,27 +79,25 @@ $(document).ready(function(){
                 columns: ':not(.noVis)'
             },
             {
-                extend: 'copyHtml5',
-                exportOptions: {
-                    columns: ':visible'
-                }
-            },
-            {
-                extend: 'csvHtml5',
-                exportOptions: {
-                    columns: ':visible'
-                }
-            },
-            {
                 extend: 'excelHtml5',
                 exportOptions: {
-                    columns: ':visible'
+                    columns: ':visible:not(:last-child)', 
+                    modifier: {
+                        columnVisibility: ':not(:last-child)' 
+                    }
                 }
             },
             {
                 extend: 'pdfHtml5',
                 exportOptions: {
-                    columns: ':visible',
+                    columns: ':visible:not(:last-child)', 
+                    modifier: {
+                        columnVisibility: ':not(:last-child)' 
+                    }
+               
+                },
+                customize: function(doc) {
+                    doc.pageOrientation = 'landscape';
                 },
             }
         ]
@@ -127,7 +120,6 @@ $(document).ready(function(){
     $("#filtering-tahun").on('change', function() {
         tahun_transaksi = $(this).val();
     
-        // Lakukan request Ajax untuk mendapatkan kode anggaran berdasarkan tahun
         $.ajax({
             url: '/get-kode-anggaran', // Sesuaikan dengan endpoint yang sesuai di aplikasi Anda
             method: 'GET',

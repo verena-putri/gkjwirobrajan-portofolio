@@ -38,34 +38,45 @@
 
 </script> 
 
-
 <script>
-$(document).ready(function(){
-    $("#tanggal_entry, #tanggal_transaksi").datepicker({
-        dateFormat: 'dd MM yy',
-        dayNames: ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'],
-        dayNamesMin: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'],
-        monthNames: ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'],
-        monthNamesShort: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
-        firstDay: 0,
-        prevText: '&#x3c;Sebelumnya',
-        nextText: 'Selanjutnya&#x3e;',
-        onClose: function(selectedDate) {
-            $("#tanggal").datepicker("option", "dateFormat", "dd MM yy");
-        },
-        changeMonth: true, // Tambahkan ini
-        changeYear: true    // Tambahkan ini
+    $(document).ready(function(){
+        // Set tanggal entry sebagai tanggal saat ini
+        var currentDate = new Date();
+        var formattedDate = currentDate.getDate() + ' ' + getMonthName(currentDate.getMonth()) + ' ' + currentDate.getFullYear();
+        $("#tanggal_entry").val(formattedDate);
+    
+        $("#tanggal_entry").prop('readonly', true);
+    
+        $("#tanggal_transaksi").datepicker({
+            dateFormat: 'dd MM yy',
+            dayNames: ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'],
+            dayNamesMin: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'],
+            monthNames: ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'],
+            monthNamesShort: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+            firstDay: 0,
+            prevText: '&#x3c;Sebelumnya',
+            nextText: 'Selanjutnya&#x3e;',
+            changeMonth: true,
+            changeYear: true,
+            onClose: function(selectedDate) {
+                $("#tanggal_transaksi").datepicker("option", "dateFormat", "dd MM yy");
+            },
+        });
+    
+        $("#icon-kalender").click(function() {
+            $("#tanggal_entry").datepicker("show");
+        });
+        $("#calender-icon").click(function() {
+            $("#tanggal_transaksi").datepicker("show");
+        });
+    
+        function getMonthName(monthIndex) {
+            var monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            return monthNames[monthIndex];
+        }
     });
-
-    $("#icon-kalender").click(function() {
-        $("#tanggal_entry").datepicker("show");
-    });
-    $("#calender-icon").click(function() {
-        $("#tanggal_transaksi").datepicker("show");
-    });
-});
-
-    </script>
+</script>
+    
 
 <script>
     $(document).ready(function () {
@@ -125,7 +136,7 @@ $(document).ready(function(){
         });
     
     });
-    </script>
+</script>
     
 @endsection
 
@@ -187,24 +198,23 @@ $(document).ready(function(){
                     
                     <div class="form-group" style="width:500px;">
                         <label for="tanggal_entry" class="col-sm-10 col-form-label">Tanggal Entry</label>
-                          <div class="input-group date col-sm-10" data-target-input="nearest">
+                        <div class="input-group date col-sm-10" data-target-input="nearest">
                             <input type="text" class="form-control" id="tanggal_entry" name="tanggal_entry">
                                 <div  class="input-group-text" style="width:50px">
                                     <span id="icon-kalender"  class="fa fa-calendar"></span>
-                                </div>
-                            </div>       
-                          </div>
+                                </div>    
+                        </div>
+                        
                     </div>
 
                     <div class="form-group" style="width:500px;">
                         <label for="tanggal_transaksi" class="col-sm-10 col-form-label">Tanggal Transaksi</label>
-                          <div class="input-group date col-sm-10" data-target-input="nearest">
+                        <div class="input-group date col-sm-10" data-target-input="nearest">
                             <input type="text" class="form-control" id="tanggal_transaksi" name="tanggal_transaksi">
-                                <div  class="input-group-text" style="width:50px">
-                                    <span id="icon-kalender"  class="fa fa-calendar"></span>
-                                </div>
-                            </div>       
-                          </div>
+                            <div  class="input-group-text" style="width:50px">
+                                <span id="icon-kalender"  class="fa fa-calendar"></span>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="form-group"  style="width:500px;">

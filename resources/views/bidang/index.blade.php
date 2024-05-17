@@ -37,7 +37,25 @@ table.dataTable td {
 <script src="{{ asset('assets/plugins/datatables-responsive/js/responsive.bootstrap4.min.js') }}"></script>
 <script src="{{ asset('assets/plugins/datatables-buttons/js/dataTables.buttons.min.js') }}"></script>
 <script src="{{ asset('assets/plugins/datatables-buttons/js/buttons.bootstrap4.min.js') }}"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 <script src="{{ asset('assets/js/bidang/index.js')}}"></script>    
+<script>
+    $(document).on('click', '.delete', function() {
+    var id = $(this).data('id');
+    var url = $(this).data('url') + '/' + id;
+    
+    // Tampilkan modal konfirmasi penghapusan jika diperlukan
+    $('#deleteModal').modal('show');
+
+    // Set action URL untuk form konfirmasi hapus
+    $('#confirmDeleteForm').attr('action', url);
+});
+
+    
+</script>
+
+
 @endsection
 
 @section('content')
@@ -81,5 +99,6 @@ table.dataTable td {
         </div>
     </div>
 </div>
+
     
 @endsection

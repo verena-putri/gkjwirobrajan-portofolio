@@ -67,14 +67,25 @@
                         @enderror --}}
                     </div>
 
+          
                     <div class="form-group"  style="width:500px;">
                         <label for="tahun_kode">Tahun Kode</label>
-                        <input type="text" name="tahun_kode" class="form-control @error('tahun_kode') is-invalid @enderror" id="tahun_kode" value="{{ old('tahun_kode') }}" placeholder="Masukkan Kode Tahun">
-                        @if($errors->has('tahun_kode'))
-                            <span id="tahun-kode-error" class="error invalid-feedback">{{ $errors->first('tahun_kode') }}</span>
+                        <select name="tahun_kode" class="form-control @error('tahun_kode') is-invalid @enderror" id="tahun_kode">
+                            <option value="">Pilih Tahun</option>
+                            @php
+                                $currentYear = date('Y');
+                                $selectedYear = old('tahun_kode') ? old('tahun_kode') : $currentYear;
+                            @endphp
+                            @for ($year = $currentYear; $year >= 2019; $year--)
+                                <option value="{{ $year }}" {{ $selectedYear == $year ? 'selected' : '' }}>{{ $year }}</option>
+                            @endfor
+                        </select>
+                        @if ($errors->has('tahun_kode'))
+                            <span id="tahun-error" class="error invalid-feedback">{{ $errors->first('tahun_kode') }}</span>
                         @endif
                     </div>
 
+                    
                     <br>
                     <br>
                     <button type="submit" class="btn btn-primary">Submit</button>

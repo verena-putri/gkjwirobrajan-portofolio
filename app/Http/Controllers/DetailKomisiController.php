@@ -32,6 +32,7 @@ class DetailKomisiController extends Controller
             })
             ->orderBy('tahun', 'desc')
             ->get();
+          
 
             if ($request->input('komisi_name') != null) {
                 $data = $data->where('tahun', $request->year_detail)
@@ -41,6 +42,21 @@ class DetailKomisiController extends Controller
                 $data = $data->where('tahun', $request->year_detail);
                 
             }
+            if ($request->has('search.value') && $request->input('search.value') != null) {
+                $kata_kunci = $request->input('search.value');
+                $data = $data->filter(function ($item) use ($kata_kunci) {
+                    return preg_match('/' . preg_quote($kata_kunci, '/') . '/i', $item->waktu) || 
+                           preg_match('/' . preg_quote($kata_kunci, '/') . '/i', $item->komisi->nama_komisi) ||
+                           preg_match('/' . preg_quote($kata_kunci, '/') . '/i', $item->kode->kode_anggaran) ||
+                           preg_match('/' . preg_quote($kata_kunci, '/') . '/i', $item->kode->nama_anggaran) ||
+                           preg_match('/' . preg_quote($kata_kunci, '/') . '/i', $item->pemasukanSekunder->rabg) ||
+                           preg_match('/' . preg_quote($kata_kunci, '/') . '/i', $item->pemasukanSekunder->rabg_perubahan) ;
+                });
+            }
+            
+            
+         
+            
 
             $result = [];
             foreach ($data as $row) {

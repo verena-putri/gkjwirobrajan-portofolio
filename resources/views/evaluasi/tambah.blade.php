@@ -45,11 +45,24 @@
                     </div>
                     <div class="form-group"  style="width:500px;"   >
                         <label>Tahun Evaluasi</label>
-                        <input type="text" name="tahun" class="form-control @error('tahun') is-invalid @enderror" id="tahun" value="{{ old('tahun') }}" placeholder="Masukkan Tahun Evaluasi">
+                        <select name="tahun" class="form-control @error('tahun') is-invalid @enderror" id="tahun">
+                            <option value="">Pilih Tahun</option>
+                            @php
+                                $currentYear = date('Y');
+                                $selectedYear = old('tahun') ? old('tahun') : $currentYear;
+                            @endphp
+                            @for ($year = $currentYear; $year >= 2019; $year--)
+                                <option value="{{ $year }}" {{ $selectedYear == $year ? 'selected' : '' }}>{{ $year }}</option>
+                            @endfor
+                        </select>                        
                         @if($errors->has('tahun'))
-                            <span id="tahun-error" class="error invalid-feedback">{{ $errors->first('tahun') }}</span>
+                            <span id="tahun-evaluasi-error" class="error invalid-feedback">{{ $errors->first('tahun') }}</span>
                         @endif
+                        {{-- @error('edulevel_id')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror --}}
                     </div>
+   
       
 
                     <br>

@@ -93,7 +93,7 @@ class KodeController extends Controller
         # code...
     }
     public function edit($encryptedId){
-        $title = "Form Edit Anggaran";
+        $title = "Edit Kode Anggaran";
         $id = Crypt::decrypt($encryptedId);
         $data = Kode::find($id);
         $komisi = Komisi::all();

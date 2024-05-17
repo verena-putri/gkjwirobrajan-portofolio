@@ -21,18 +21,30 @@ class TahunanController extends Controller
     public function tahunanApi(Request $request){
         $month = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
         $year = $request->year;
+        $anggaranKode = $request->anggaranKode;
+        
 
         $dataQuery = PemasukanTersier::join('pemasukan_sekunders', 'pemasukan_tersiers.id_pemasukan_sekunder', '=', 'pemasukan_sekunders.id')
         ->join('pemasukan_primers', 'pemasukan_sekunders.id_pemasukan_primer', '=', 'pemasukan_primers.id')
         ->join('kodeanggarans', 'pemasukan_primers.id_MA', '=', 'kodeanggarans.id')
-        ->where('pemasukan_sekunders.asal_dana','=','Majelis') // Ubah pemasukan_sekuders menjadi pemasukan_sekunders
-        ->groupBy('kodeanggarans.kode_anggaran', 'kodeanggarans.nama_anggaran', 'pemasukan_primers.tahun',  'pemasukan_tersiers.id_pemasukan_sekunder','pemasukan_sekunders.rabg','pemasukan_sekunders.rabg_perubahan')
+        ->where('pemasukan_sekunders.asal_dana','=','Majelis') 
+        ->groupBy(
+            'kodeanggarans.kode_anggaran', 
+            'kodeanggarans.nama_anggaran', 
+            'pemasukan_primers.tahun',  
+            'pemasukan_tersiers.id_pemasukan_sekunder',
+            'pemasukan_sekunders.rabg',
+            'pemasukan_sekunders.rabg_perubahan',
+            'pemasukan_primers.id_MA'
+        )
         ->select(
             'kodeanggarans.kode_anggaran AS kode',
             'kodeanggarans.nama_anggaran AS nama',
             'pemasukan_tersiers.id_pemasukan_sekunder',
             'pemasukan_sekunders.rabg AS rabg',
-            'pemasukan_sekunders.rabg_perubahan AS rabg_perubahan'
+            'pemasukan_sekunders.rabg_perubahan AS rabg_perubahan',
+   
+            
         );
     
 
@@ -44,6 +56,11 @@ class TahunanController extends Controller
         $data = DataTables::of($dataQuery)
             ->filter(function ($query) use ($year) {
                 $query->havingRaw('YEAR(pemasukan_primers.tahun) = ' . $year);
+            })
+            ->filter(function($query) use($anggaranKode){
+                if ($anggaranKode) {
+                    $query->havingRaw('pemasukan_primers.id_MA = ' . $anggaranKode);
+                }
             })
             ->editColumn('rabg', function ($row) {
                 return 'Rp ' . number_format($row->rabg, 0);

@@ -298,9 +298,9 @@ class KomisiController extends Controller
             $encryptedId = Crypt::encrypt($row->id); 
             $btn = '<a href="'.url('/komisi/'.$encryptedId).'" class="edit btn btn-primary btn-sm" style ="width:100px;">Edit</a>';
             $btn .= '&nbsp';
-            $btn .= '<a href="'.url('/komisi/delete/'.$encryptedId).'" onclick="return confirm(\'Anda yakin akan menghapus?\')" class="edit btn btn-danger btn-sm" style ="width:100px;">Hapus</a>';
+            $btn .= '<a href="#" data-id="'.$encryptedId.'" class="delete btn btn-danger btn-sm" style ="width:100px;">Hapus</a>';
             $row->action = $btn;
-            return $row; // return row yang telah ditambahkan kolom 'no' dan 'action'
+            return $row; 
         });
 
         return response()->json([

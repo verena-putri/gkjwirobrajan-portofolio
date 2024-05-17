@@ -69,6 +69,26 @@ $(document).ready(function(){
                 {data: 'action', name: 'action', orderable: false, searchable: false},
             ]
         });
+        $(document).on('click', '.delete', function(e) {
+            e.preventDefault();
+            var encryptedId = $(this).data('id');
+            var url = "/komisi/delete/" + encryptedId;
+    
+            Swal.fire({
+                title: 'Anda yakin akan menghapus?',
+                text: "Anda tidak akan dapat mengembalikan ini!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Ya, hapus!',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = url;
+                }
+            });
+        });
     
     });
     

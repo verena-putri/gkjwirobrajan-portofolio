@@ -48,17 +48,17 @@ class BidangController extends Controller
 
         $bidang = $bidang->skip($start)->take($length);
         $bidang = $bidang->get();
-
         $bidang->transform(function($row, $index) use ($start){
             $no = $index + $start + 1; 
             $row->no = $no; 
             $encryptedId = Crypt::encrypt($row->id); 
-            $btn = '<a href="'.url('/bidang/'.$encryptedId).'" class="edit btn btn-primary btn-sm" style ="width:100px;">Edit</a>';
-            $btn .= '&nbsp';
-            $btn .= '<a href="'.url('/bidang/delete/'.$encryptedId).'" onclick="return confirm(\'Anda yakin akan menghapus bidang '.$row->nama_bidang.'?\')" class="edit btn btn-danger btn-sm" style ="width:100px;">Hapus</a>';
+            $btn = '<a href="'.url('/bidang/'.$encryptedId).'" class="edit btn btn-primary btn-sm" style="width:100px;">Edit</a>';
+            $btn .= '&nbsp;';            
+            $btn .= '<a href="#" data-id="'.$encryptedId.'" class="delete btn btn-danger btn-sm" style="width:100px;">Hapus</a>';            
             $row->action = $btn;
             return $row; // return row yang telah ditambahkan kolom 'no' dan 'action'
         });
+        
 
         return response()->json([
             "draw" => $request->draw,
@@ -69,6 +69,7 @@ class BidangController extends Controller
 
         // dd($bidang);
     }
+    
     public function simpan(bidangTambahRequest $request)
     {
         $params = [

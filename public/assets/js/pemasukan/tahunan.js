@@ -1,5 +1,6 @@
 $(document).ready(function(){
     let year = $('#year').val();
+    let anggaranKode = $('#anggaranKode').val();
    
     const table = $('#tahunan').DataTable({
         processing: true,
@@ -15,6 +16,7 @@ $(document).ready(function(){
             url: '/api/filter/tahunan',
             data: function (d) {
                 d.year = year;
+                d.anggaranKode = anggaranKode;
                 return d;
             }
         },
@@ -50,36 +52,63 @@ $(document).ready(function(){
                 extend: 'colvis',
                 columns: ':not(.noVis)'
             },
-            {
-                extend: 'copy',
-                exportOptions: {
-                    columns: ':visible'
-                }
-            },
-            {
-                extend: 'csv',
-                exportOptions: {
-                    columns: ':visible'
-                }
-            },
+         
             {
                 extend: 'excel',
                 exportOptions: {
-                    columns: ':visible'
+                    columns: ':visible:not(:last-child)', 
+                    modifier: {
+                        columnVisibility: ':not(:last-child)' 
+                    }
                 }
             },
             {
                 extend: 'pdf',
                 exportOptions: {
-                    columns: ':visible',
+                    columns: ':visible:not(:last-child)', 
+                    modifier: {
+                        columnVisibility: ':not(:last-child)' 
+                    }
+                },
+                customize: function(doc) {
+                    doc.pageOrientation = 'landscape';
                 },
             }
         ]
     }).columns.adjust();
 
-    $("#year").on('change', function(){
-        year = $("#year").val();
-        table.ajax.reload(null, false);
+    // $("#year").on('change', function(){
+    //     year = $("#year").val();
+    //     table.ajax.reload(null, false);
+    // });
+    
+    $("#year, #anggaranKode").on('change',function(){
+        year            = $("#year").val();
+        anggaranKode    = $("#anggaranKode").val();
+       
+        table.ajax.reload(null,false)
+    });
+
+    $("#year").on('change', function() {
+        year = $("#year").val();    
+        $.ajax({
+            url: '/get-data-kode', 
+            method: 'GET',
+            data: {year: year},
+            success: function(response) {
+                $('#anggaranKode').empty().append('<option value="">Semua</option>');
+    
+                $.each(response, function(index, item) {
+                    let optionText = item.kode_anggaran + ' - ' + item.nama_anggaran;
+                    $('#anggaranKode').append('<option value="' + item.id + '">' + optionText + '</option>');
+                });
+    
+                table.ajax.reload(null, false);         
+            },
+            error: function(xhr, status, error) {
+                console.error('Error:', error);
+            }
+        }); 
     });
 
     

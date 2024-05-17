@@ -82,6 +82,10 @@ Route::group(['middleware' => 'auth'], function () {
 	Route::get('/get-komisi-name/{id}', [PemasukanController::class, 'getKomisiName'])->name('getKomisiName');
 	Route::get('/get-kode-anggaran', [PemasukanController::class,'getKodeAnggaran'])->name('getKodeAnggaran');
 	Route::get('/get-data-by-kode', [PemasukanController::class, 'getDataByKode'])->name('getDataKode');
+	Route::get('/get-data-kode', [PemasukanController::class, 'getKode'])->name('getKode');
+	Route::get('/get-kode', [PemasukanController::class, 'getKodeForAnggaran'])->name('getKodeForAnggaran');
+
+
 	Route::get('/get-jumlah-masuk-keluar', [PemasukanController::class,'getJumlahMasukKeluar'])->name('getJumlahMasukKeluar');
 	Route::group(['prefix'=>'api'], function(){
 		Route::get('/bidang', [BidangController::class, 'indextable'])->name('api.bidang');

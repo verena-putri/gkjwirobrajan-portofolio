@@ -12,7 +12,7 @@
         "laravel/framework": "^8.65",
         "laravel/sanctum": "^2.11",
         "laravel/tinker": "^2.5",
-        "nesbot/carbon": "^2.71",
+        "nesbot/carbon": "^2.72",
         "phpoffice/phpword": "^1.1",
         "staudenmeir/eloquent-eager-limit": "^1.6",
         "yajra/laravel-datatables": "^1.0"

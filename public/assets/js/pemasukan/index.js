@@ -11,6 +11,7 @@ $(document).ready(function(){
     }
 
     let tahun = $("#tahun").val()
+    let kodeanggaran = $("#kode-anggaran").val()
     const table = $('.pemasukan').DataTable({
 
         processing: true,
@@ -22,6 +23,7 @@ $(document).ready(function(){
             data:
              function(d){
                 d.tahun = tahun;
+                d.kodeanggaran = kodeanggaran;
                 return d
                 
             },
@@ -36,7 +38,8 @@ $(document).ready(function(){
             {data: 'rabg', name:'rabg'},
             {data: 'rabg_perubahan',name:'rabg_perubahan'},
             {data: 'persentase',name:'persentase'},
-            {data: 'tahun', name: 'tahun'}
+            {data: 'tahun', name: 'tahun'},
+            {data: 'action',name:'action', orderable: false, searchable: false}
         ],
         dom: 'Blfrtip',
         columnDefs: [
@@ -79,9 +82,32 @@ $(document).ready(function(){
     });
 
     // .buttons().container().insertBefore('.dataTables_filter');
-    $(".filter").on('change',function(){
+    $("#tahun, #kode-anggaran").on('change',function(){
         tahun = $("#tahun").val()
+        kodeanggaran = $("#kode-anggaran").val()
         table.ajax.reload(null,false)
     })
+    $("#tahun").on('change', function() {
+        tahun = $("#tahun").val();    
+        $.ajax({
+            url: '/get-kode', 
+            method: 'GET',
+            data: {tahun: tahun},
+            success: function(response) {
+                $('#kode-anggaran').empty().append('<option value="">Semua</option>');
+    
+                $.each(response, function(index, item) {
+                    let optionText = item.kode_anggaran + ' - ' + item.nama_anggaran;
+                    $('#kode-anggaran').append('<option value="' + item.id + '">' + optionText + '</option>');
+                });
+    
+                table.ajax.reload(null, false);         
+            },
+            error: function(xhr, status, error) {
+                console.error('Error:', error);
+            }
+        }); 
+    });
+
 
 });

@@ -170,6 +170,7 @@ class PemasukanController extends Controller
     public function index(){
        
         $data = PemasukanTersier::select('person_entry')->distinct()->get();
+        $kode = Kode::get();
         return view('keuangan.index',compact('data'));
     }
 
@@ -219,6 +220,19 @@ class PemasukanController extends Controller
         // Kembalikan data dalam format JSON
         return response()->json($kodeAnggaran);
     }
+    
+    public function getKode(Request $request){
+        $tahun = $request->input('year');
+        $kodeanggaran = Kode::where('tahun_kode', $tahun)->get();
+
+        return response()->json($kodeAnggaran);
+    }
+    public function getKodeForAnggaran(Request $request){
+        $tahun = $request->input('tahun');
+        $kodeAnggaran = Kode::where('tahun_kode', $tahun)->get();
+
+        return response()->json($kodeAnggaran);
+    }
 
     public function getJumlahMasukKeluar(Request $request){
         $tahun = $request->get('tahun');
@@ -262,7 +276,13 @@ class PemasukanController extends Controller
 
             if ($request->input('tahun') != null) {
                 $data = $data->where('tahun', $request->tahun);
+            
+                if ($request->input('kode-anggaran') != null) {
+                    $data = $data->where('id_MA', $request->kodeAnggaran);
+                }
             }
+            
+        
         
             $result = [];
             foreach ($data as $row) {
@@ -279,6 +299,8 @@ class PemasukanController extends Controller
                         'Rp. ' . number_format($row->pemasukanSekunder->pemasukanTersier->where('id_pemasukan_sekunder', $row->pemasukanSekunder->id)->sum('jumlah'), 0, ',', '.') :
                         'Rp. 0',
                     'persentase' => $this->calculatePersentase($row),
+                    'action' => '<button class="btn btn-info btn-sm edit-btn" data-id="' . $row->id . '">Edit</button>' .
+                    '<button class="btn btn-danger btn-sm delete-btn" data-id="' . $row->id . '">Hapus</button>',
                     
                     
                 ];
@@ -380,97 +402,95 @@ class PemasukanController extends Controller
         $status = $request->status;
         $id_MA = $request->id_MA;
         $tahun = $request->tahun;
+        // $tanggal_transaksi = $this->convertToYMD($request->tanggal_transaksi); 
+        // $tanggal_entry = $this->convertToYMD($request->tanggal_entry);
+        // dd($tanggal_entry);
         
-
         $existingData = PemasukanPrimer::where('id_komisi', $komisi)
             ->where('status', $status)
             ->where('id_MA', $id_MA)
             ->where('tahun', $tahun)
             ->first();
-
-
-     
+    
+        if ($existingData) {
+            $id = $existingData->id;
+            $asal_dana = $request->asal_dana;
+            $existingDataSekunder = PemasukanSekunder::where('id_pemasukan_primer', $id)
+                ->where('asal_dana', $asal_dana)
+                ->first();
+    
+            if ($existingDataSekunder) {
+                $id = $existingDataSekunder->id;
+            } else {
                 $id = $existingData->id;
-                $asal_dana = $request->asal_dana;
-            
-                if ($existingData) {
-                    $existingDataSekunder = PemasukanSekunder::where('id_pemasukan_primer', $id)
-                        ->where('asal_dana', $asal_dana)
-                        ->first();
-            
-                    if ($existingDataSekunder) {
-                        $id = $existingDataSekunder->id;
-                        $params = [
-                            'id_pemasukan_sekunder' => $id,
-                            'jumlah' => $this->parseCurrencyToNumber($request->jumlah),
-                            'tanggal_transaksi' => date("Y-m-d", strtotime($request->tanggal_transaksi)),
-                            'tanggal_entry' => date("Y-m-d", strtotime($request->tanggal_entry)),
-                            'penyerah' => $request->penyerah,
-                            'penerima' => $request->penerima,
-                            'person_entry' => $request->person_entry,
-                            'keterangan' => $request->keterangan
-                        ];
-                        PemasukanTersier::create($params);
-                        return redirect()->route('keuangan')->with(['Success' => 'Data Berhasil Di tambahkan!']);
-
-                    }
-                    else{
-                        $id = $existingData->id;
-                        $param_sekunder =[
-                            'id_pemasukan_primer' => $id,
-                            'asal_dana'=>$request->asal_dana
-                        ];
-                        $dana_sekunder = PemasukanSekunder::create($param_sekunder);
-
-                        $id_sekunder = $dana_sekunder->id;
-
-                        $param_tersier = [
-                            'id_pemasukan_sekunder' => $id_sekunder,
-                            'keterangan' => $request->keterangan,
-                            'jumlah' => $this->parseCurrencyToNumber($request->jumlah),
-                            'tanggal_transaksi' => date("Y-m-d", strtotime($request->tanggal_transaksi)),
-                            'tanggal_entry' => date("Y-m-d", strtotime($request->tanggal_entry)),
-                            'penyerah' => $request->penyerah,
-                            'penerima' => $request->penerima,
-                            'person_entry' => $request->person_entry,
-                        ];
-                        PemasukanTersier::create($param_tersier);
-                        return redirect()->route('keuangan')->with(['Success' => 'Data Berhasil Di tambahkan!']);
-                    }
-                }
-            else {
-                $params = [
-                    'id_komisi' => $request->id_komisi,
-                    'id_MA' => $request->id_MA,
-                    'tahun' => $request->tahun,
-                    'status' => $request->status,
-                    'waktu' => $request->waktu,
+                $param_sekunder =[
+                    'id_pemasukan_primer' => $id,
+                    'asal_dana'=>$request->asal_dana
                 ];
-            
-                $pemasukan = PemasukanPrimer::create($params);
-            
-                $params = [
-                    'id_pemasukan_primer' => $pemasukan->id,
-                    'rabg' => $request->rabg,
-                    'rabg_perubahan' => $request->rabg_perubahan,
-                    'asal_dana' => $request->asal_dana,
-                ];
-                $pemasukanSekunder = PemasukanSekunder::create($params);
-            
-                $params = [
-                    'id_pemasukan_sekunder' => $pemasukanSekunder->id,
-                    'jumlah' => $this->parseCurrencyToNumber($request->jumlah),
-                    'tanggal_transaksi' => date("Y-m-d", strtotime($request->tanggal_transaksi)),
-                    'tanggal_entry' => date("Y-m-d", strtotime($request->tanggal_entry)),
-                    'penyerah' => $request->penyerah,
-                    'penerima' => $request->penerima,
-                    'person_entry' => $request->person_entry,
-                    'keterangan' => $request->keterangan
-                ];
-                PemasukanTersier::create($params);
-                return redirect()->route('keuangan')->with(['success' => 'Data Berhasil Di tambahkan!']);
+                $dana_sekunder = PemasukanSekunder::create($param_sekunder);
+    
+                $id = $dana_sekunder->id;
             }
+        } else {
+            $params = [
+                'id_komisi' => $request->id_komisi,
+                'id_MA' => $request->id_MA,
+                'tahun' => $request->tahun,
+                'status' => $request->status,
+                'waktu' => $request->waktu,
+            ];
         
+            $pemasukan = PemasukanPrimer::create($params);
+        
+            $params = [
+                'id_pemasukan_primer' => $pemasukan->id,
+                'rabg' => $request->rabg,
+                'rabg_perubahan' => $request->rabg_perubahan,
+                'asal_dana' => $request->asal_dana,
+            ];
+            $pemasukanSekunder = PemasukanSekunder::create($params);
+        
+            $id = $pemasukanSekunder->id;
+        }
+        
+        $param_tersier = [
+            'id_pemasukan_sekunder' => $id,
+            'keterangan' => $request->keterangan,
+            'jumlah' => $this->parseCurrencyToNumber($request->jumlah),
+            'tanggal_transaksi' => $this->convertToYMD($request->tanggal_transaksi),
+            'tanggal_entry' =>$this->convertToYMD($request->tanggal_entry),
+            'penyerah' => $request->penyerah,
+            'penerima' => $request->penerima,
+            'person_entry' => $request->person_entry,
+        ];
+    
+        PemasukanTersier::create($param_tersier);
+    
+        return redirect()->route('keuangan')->with(['Success' => 'Data Berhasil Di tambahkan!']);
+    }
+    
+    private function convertToYMD($tanggal) {
+        $parts = explode(' ', $tanggal);
+        
+        $day = $parts[0];
+        $month = $this->getMonthIndex($parts[1]) + 1;
+        $year = $parts[2];
+    
+        $dateObject = new \DateTime("$year-$month-$day");
+    
+        $formattedDate = $dateObject->format('Y-m-d');
+        
+        return $formattedDate;
+    }
+    
+    private function getMonthIndex($monthName) {
+        $months = array(
+            'Januari' => 1, 'Februari' => 2, 'Maret' => 3, 'April' => 4,
+            'Mei' => 5, 'Juni' => 6, 'Juli' => 7, 'Augustus' => 8,
+            'September' => 9, 'Oktober' => 10, 'November' => 11, 'Desember' => 12
+        );
+        
+        return $months[$monthName];
     }
     
     private function parseCurrencyToNumber($currency){

@@ -44,7 +44,7 @@ class PersonaliaController extends Controller
             $encryptedId = Crypt::encrypt($row->id); 
             $btn = '<a href="'.url('/personalia/'.$encryptedId).'" class="edit btn btn-primary btn-sm" style="width: 100px;">Edit</a>';
             $btn .= '&nbsp';
-            $btn .= '<a href="'.url('/personalia/delete/'.$encryptedId).'" onclick="return confirm(\'Anda yakin akan menghapus Personalia '.$row->nama_personalia.'?\')" class="edit btn btn-danger btn-sm" style ="width:100px;">Hapus</a>';
+            $btn .= '<a href="#" data-id="'.$encryptedId.'" class="delete btn btn-danger btn-sm" style ="width:100px;">Hapus</a>';
             $row->action = $btn;
             return $row; 
         });
