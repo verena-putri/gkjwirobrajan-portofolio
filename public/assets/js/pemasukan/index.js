@@ -1,21 +1,11 @@
 $(document).ready(function(){
-
-
-    if (addSuccess) {
-        toastr.success(addSuccess)
-    }
-
-    // Delete Data
-    if (deleteMsg) {
-        toastr.error(deleteMsg)
-    }
-
     let tahun = $("#tahun").val()
     let kodeanggaran = $("#kode-anggaran").val()
     const table = $('.pemasukan').DataTable({
 
         processing: true,
         serverSide: true,
+        searching: false,
         scrollX: true,
         scrollCollapse: true,
         ajax:{
@@ -33,10 +23,10 @@ $(document).ready(function(){
             {data: 'nama_komisi', name: 'nama_komisi'},
             {data: 'kode_anggaran', name: 'kode_anggaran'},
             {data: 'nama_pemasukan', name: 'nama_pemasukan'},
-            {data: 'jumlah', name: 'jumlah'},
             {data: 'waktu', name:'waktu'},
             {data: 'rabg', name:'rabg'},
             {data: 'rabg_perubahan',name:'rabg_perubahan'},
+            {data: 'jumlah', name: 'jumlah'},
             {data: 'persentase',name:'persentase'},
             {data: 'tahun', name: 'tahun'},
             {data: 'action',name:'action', orderable: false, searchable: false}
@@ -82,9 +72,9 @@ $(document).ready(function(){
     });
 
     // .buttons().container().insertBefore('.dataTables_filter');
-    $("#tahun, #kode-anggaran").on('change',function(){
+    $("#tahun, #kodeanggaran").on('change',function(){
         tahun = $("#tahun").val()
-        kodeanggaran = $("#kode-anggaran").val()
+        kodeanggaran = $("#kodeanggaran").val()
         table.ajax.reload(null,false)
     })
     $("#tahun").on('change', function() {
@@ -94,11 +84,11 @@ $(document).ready(function(){
             method: 'GET',
             data: {tahun: tahun},
             success: function(response) {
-                $('#kode-anggaran').empty().append('<option value="">Semua</option>');
+                $('#kodeanggaran').empty().append('<option value="">Semua</option>');
     
                 $.each(response, function(index, item) {
                     let optionText = item.kode_anggaran + ' - ' + item.nama_anggaran;
-                    $('#kode-anggaran').append('<option value="' + item.id + '">' + optionText + '</option>');
+                    $('#kodeanggaran').append('<option value="' + item.id + '">' + optionText + '</option>');
                 });
     
                 table.ajax.reload(null, false);         
@@ -107,6 +97,26 @@ $(document).ready(function(){
                 console.error('Error:', error);
             }
         }); 
+    });
+    $(document).on('click', '.delete', function(e) {
+        e.preventDefault();
+        var encryptedId = $(this).data('id');
+        var url = "/evaluasi/delete/" + encryptedId;
+        
+        Swal.fire({
+            title: 'Anda yakin akan menghapus?',
+            text: "Anda tidak akan dapat mengembalikan ini!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Ya, hapus!',
+            cancelButtonText: 'Batal'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href =url;
+            }
+        });
     });
 
 

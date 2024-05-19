@@ -19,7 +19,7 @@
         &nbsp;
         <div class="col-md-4">
             <label>Kode Anggaran</label>
-            <select id="kode-anggaran" class="form-control filter">
+            <select id="kodeanggaran" class="form-control filter">
 
             </select>
         </div>
@@ -33,10 +33,10 @@
                     <th>Nama Komisi</th>
                     <th>Kode Anggaran</th>
                     <th>Nama Pemasukan</th>
-                    <th>Jumlah</th>
                     <th>Waktu</th>
                     <th>RABG</th>
                     <th>RABG Perubahan</th>
+                    <th>Jumlah</th>
                     <th>Persentase</th>
                     <th>Tahun</th>
                     <th>Action</th>

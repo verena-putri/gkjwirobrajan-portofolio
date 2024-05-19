@@ -34,8 +34,8 @@ class TransaksiController extends Controller
         $check = PemasukanTersier::find($id);
 
         $check->id_pemasukan_sekunder = $request->id_pemasukan_sekunder;
-        $check->tanggal_entry         = date("Y-m-d",strtotime($request->tanggal_entry));
-        $check->tanggal_transaksi     = date("Y-m-d",strtotime($request->tanggal_transaksi));
+        $check->tanggal_entry         = $this->convertToYMD($request->tanggal_entry);
+        $check->tanggal_transaksi     = $this->convertToYMD($request->tanggal_transaksi);
         $check->person_entry          = $request->person_entry;
         $check->keterangan            = $request->keterangan;
         $check->jumlah                = $this->parseCurrencyToNumber($request->jumlah);
@@ -46,6 +46,29 @@ class TransaksiController extends Controller
 
         return redirect()->route('keuangan')->with(['Success'=>'Data Berhasil Diupdate']);
 
+    }
+    private function convertToYMD($tanggal) {
+        $parts = explode(' ', $tanggal);
+        
+        $day = $parts[0];
+        $month = $this->getMonthIndex($parts[1]) + 1;
+        $year = $parts[2];
+    
+        $dateObject = new \DateTime("$year-$month-$day");
+    
+        $formattedDate = $dateObject->format('Y-m-d');
+        
+        return $formattedDate;
+    }
+
+    private function getMonthIndex($monthName) {
+        $months = array(
+            'Januari' => 1, 'Februari' => 2, 'Maret' => 3, 'April' => 4,
+            'Mei' => 5, 'Juni' => 6, 'Juli' => 7, 'Augustus' => 8,
+            'September' => 9, 'Oktober' => 10, 'November' => 11, 'Desember' => 12
+        );
+        
+        return $months[$monthName];
     }
 
     public function editTransaksiKomisi($id){

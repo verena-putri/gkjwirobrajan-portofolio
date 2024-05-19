@@ -5,13 +5,12 @@ $(document).ready(function(){
     const table = $('#tahunan').DataTable({
         processing: true,
         serverSide: true,
-        // bAutoWidth: true,
+        searching: false,
         fixedColumns: {
             left: 2
         },
         scrollY: '300px',
         scrollX: true,
-        // responsive: true,
         ajax: {
             url: '/api/filter/tahunan',
             data: function (d) {

@@ -135,7 +135,7 @@ class PemasukanController extends Controller
                     'penerima' => $row->penerima ? $row->penerima : $row->penerima,
                     'person_entry' => $row->person_entry ? $row->person_entry : $row->person_entry,
                     'action' => '<a href="' . url('/transaksi_keuangan/' . encrypt($row->id)) . '" class="edit btn btn-primary btn-sm" style ="width:100px;">Edit</a>'.'<br>'.'<br>'.
-                    '<a href="' . url('/transaksi/delete/' .encrypt( $row->id)) . '" onclick="return confirm(\'Anda yakin akan menghapus pemasukan ' . $row->nama_pemasukan . '?\')" class="edit btn btn-danger btn-sm" style ="width:100px;">Hapus</a>'
+                    '<a href="#" data-id ="'. encrypt($row->id).'"  class="delete btn btn-danger btn-sm" style ="width:100px;">Hapus</a>'
                 ];
             }
             $start = $request->get('start');
@@ -277,8 +277,8 @@ class PemasukanController extends Controller
             if ($request->input('tahun') != null) {
                 $data = $data->where('tahun', $request->tahun);
             
-                if ($request->input('kode-anggaran') != null) {
-                    $data = $data->where('id_MA', $request->kodeAnggaran);
+                if ($request->input('kodeanggaran') != null) {
+                    $data = $data->where('id_MA', $request->kodeanggaran);
                 }
             }
             
@@ -540,7 +540,7 @@ class PemasukanController extends Controller
         $id = decrypt($id);
         $delete = PemasukanTersier::find($id);
         $delete->delete();
-        return redirect()->route('keuangan')->with(['Deleted'=>'Data Terhapus']);
+        return redirect()->route('keuangan')->with(['deleted'=>'Data Terhapus']);
     }
     
 }

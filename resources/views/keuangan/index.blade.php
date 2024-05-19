@@ -61,6 +61,7 @@ table .tables{
 <script src="{{ asset('assets/plugins/datatables-buttons/js/buttons.html5.min.js') }}"></script>
 <script src="{{ asset('assets/plugins/datatables-buttons/js/buttons.print.min.js') }}"></script>
 <script src="{{ asset('assets/plugins/datatables-buttons/js/buttons.colVis.min.js') }}"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="{{ asset('assets/js/pemasukan/index.js')}}"></script>
 <script src="{{ asset('assets/js/pemasukan/transaksi.js')}}"></script>
 <script src="{{ asset('assets/js/pemasukan/tahunan.js')}}"></script>

@@ -1,7 +1,20 @@
 @extends('layouts.user_type.auth')
+@section('css_script_bottom')
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<style>
+       .icon-kalender {
+        position: relative;
+        top: 7px;
+        margin-left: -20px;
+        cursor: pointer;
+    }
+</style>
+
+@endsection
 
 @section('js_script')
 <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
 <script src="{{ asset('assets/plugins/moment/moment.min.js') }}"></script>
 <script src="{{ asset('assets/plugins/select2/js/select2.full.min.js') }}"></script>
 <script src="{{ asset('assets/plugins/daterangepicker/daterangepicker.js') }}"></script>
@@ -33,7 +46,47 @@
         });
     });
 
-    </script>
+</script>
+
+{{-- Penanggalan dalam bahasa indonesia --}}
+<script>
+    $(document).ready(function(){
+        // Set tanggal entry sebagai tanggal saat ini
+        var currentDate = new Date();
+        var formattedDate = currentDate.getDate() + ' ' + getMonthName(currentDate.getMonth()) + ' ' + currentDate.getFullYear();
+        $("#tanggal_entry").val(formattedDate);
+    
+        $("#tanggal_entry").prop('readonly', true);
+    
+        $("#tanggal_transaksi").datepicker({
+            dateFormat: 'dd MM yy',
+            dayNames: ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'],
+            dayNamesMin: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'],
+            monthNames: ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'],
+            monthNamesShort: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+            firstDay: 0,
+            prevText: '&#x3c;Sebelumnya',
+            nextText: 'Selanjutnya&#x3e;',
+            changeMonth: true,
+            changeYear: true,
+            onClose: function(selectedDate) {
+                $("#tanggal_transaksi").datepicker("option", "dateFormat", "dd MM yy");
+            },
+        });
+    
+        $("#icon-kalender").click(function() {
+            $("#tanggal_entry").datepicker("show");
+        });
+        $("#calender-icon").click(function() {
+            $("#tanggal_transaksi").datepicker("show");
+        });
+    
+        function getMonthName(monthIndex) {
+            var monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            return monthNames[monthIndex];
+        }
+    });
+</script>
 
 
 
@@ -134,43 +187,26 @@
                         @endif
                     </div>
 
-
-
-                    
-                    <div class="form-group" style="width:600px;">
+                    <div class="form-group" style="width:500px;">
                         <label for="tanggal_entry" class="col-sm-10 col-form-label">Tanggal Entry</label>
-                        <div class="input-group date col-sm-10" id="tanggal_entry" data-target-input="nearest">
-                            <input type="text" class="form-control datetimepicker-input @error('tanggal_entry') is-invalid @enderror"  
-                                   name="tanggal_entry" 
-                                   value="{{ isset($dataidTersier->tanggal_entry) ? \Carbon\Carbon::parse($dataidTersier->tanggal_entry)->format('d-m-Y') : old('tanggal_entry') }}" 
-                                   data-target="#tanggal_entry"/>
-                            @if($errors->has('tanggal_entry'))
-                                <span id="tanggal-entry-error" class="error invalid-feedback">{{ $errors->first('tanggal_entry') }}</span>
-                            @endif
-                            <div class="input-group-append" data-target="#tanggal_entry" data-toggle="datetimepicker">
-                                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                            </div>
+                        <div class="input-group date col-sm-10" data-target-input="nearest">
+                            <input type="text" class="form-control" id="tanggal_entry" name="tanggal_entry">
+                                <div  class="input-group-text" style="width:50px">
+                                    <span id="icon-kalender"  class="fa fa-calendar"></span>
+                                </div>    
                         </div>
+                        
                     </div>
 
-
-
-                    <div class="form-group" style="width:600px;">
+                    <div class="form-group" style="width:500px;">
                         <label for="tanggal_transaksi" class="col-sm-10 col-form-label">Tanggal Transaksi</label>
-                        <div class="input-group date col-sm-10" id="waktu_masuk" data-target-input="nearest">
-                            <input type="text" class="form-control datetimepicker-input @error('tanggal_transaksi') is-invalid @enderror"  
-                                   name="tanggal_transaksi" 
-                                   value="{{ isset($dataidTersier->tanggal_transaksi) ? \Carbon\Carbon::parse($dataidTersier->tanggal_transaksi)->format('d-m-Y') : old('tanggal_transaksi') }}" 
-                                   data-target="#tanggal_transaksi"/>
-                            @if($errors->has('tanggal_transaksi'))
-                                <span id="tanggal-transaksi-error" class="error invalid-feedback">{{ $errors->first('tanggal_transaksi') }}</span>
-                            @endif
-                            <div class="input-group-append" data-target="#waktu_masuk" data-toggle="datetimepicker">
-                                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                        <div class="input-group date col-sm-10" data-target-input="nearest">
+                            <input type="text" class="form-control" id="tanggal_transaksi" name="tanggal_transaksi">
+                            <div  class="input-group-text" style="width:50px">
+                                <span id="icon-kalender"  class="fa fa-calendar"></span>
                             </div>
                         </div>
                     </div>
-                    
 
                     <div class="form-group"  style="width:500px;">
                         <label for="person_entry">Dibukukan Oleh</label>
