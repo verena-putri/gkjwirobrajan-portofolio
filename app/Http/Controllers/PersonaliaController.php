@@ -112,11 +112,10 @@ class PersonaliaController extends Controller
         $check->id_komisi = $request->id_komisi;
 
         $check->save();
+    
 
         return redirect()->route('personalia')->with(['success' => 'Data Berhasil Diupdate']);
-
-
-        }
+    }
 
         public function delete($encryptedId){
             $id = Crypt::decrypt($encryptedId);

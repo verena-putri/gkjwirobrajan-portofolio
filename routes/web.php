@@ -20,7 +20,10 @@ use App\Http\Controllers\{
 	MingguanController,
 	KodeController,
 	DetailKomisiController,
-	TransaksiController
+	TransaksiController,
+	LaporanController,
+	PepanthanController,
+
 };
 
 /*
@@ -36,6 +39,12 @@ use App\Http\Controllers\{
 
 
 Route::group(['middleware' => 'auth'], function () {
+	// Laporan
+	Route::get('/download/{tahun_laporan}', [LaporanController::class, 'downloadLaporan'])->name('download');
+
+
+
+
 
 	// Index
 	
@@ -46,6 +55,8 @@ Route::group(['middleware' => 'auth'], function () {
 	Route::get('/keuangan', [PemasukanController::class, 'index'])->name('keuangan');
 	Route::get('/kode', [KodeController::class, 'index'])->name('kode');
 	Route::get('/detail',[DetailKomisiController::class,'index'])->name('detail_komisi');
+	Route::get('/pepanthan',[PepanthanController::class,'index'])->name('pepanthan');
+
 
 	// Create
 
@@ -76,6 +87,21 @@ Route::group(['middleware' => 'auth'], function () {
 	Route::get('/evaluasi/tambah', [EvaluasiController::class, 'tambah'])->name('tambah.evaluasi');
 	Route::post('/evaluasi/simpan', [EvaluasiController::class, 'simpan'])->name('simpan.evaluasi');
 
+	// Pepanthan
+	Route::get('pepanthan/tambah',[PepanthanController::class,'tambah'])->name('pepanthan.tambah');
+	Route::post('pepanthan/simpan',[PepanthanController::class,'simpan'])->name('pepanthan.simpan');
+
+	// Personalia Pepanthan
+	Route::get('pepanthan/personalia',[PepanthanController::class,'tambahPersonalia'])->name('pepanthan.personalia');
+	Route::post('pepanthan/personalia/simpan',[PepanthanController::class,'simpanPersonalia'])->name('pepanthan.personalia.simpan');
+
+	// Rencana Realisasi Pepanthan
+	Route::get('pepanthan/rencanarealisasitambah',[PepanthanController::class,'tambahRera'])->name('pepanthan.rencanarealisasi');
+	Route::post('pepanthan/saverencanarealisasi',[PepanthanController::class,'saveRera'])->name('pepanthan.rencanarealiasi.simpan');
+
+	Route::get('pepanthan/evaluasi',[PepanthanController::class,'tambahEvaluasi'])->name('pepanthan.evaluasi');
+	Route::post('pepanthan/simpanEvaluasi',[PepanthanController::class,'simpanEvaluasi'])->name('pepanthan.evaluasi.simpan');
+
 
 	
 	// JS GET
@@ -98,6 +124,11 @@ Route::group(['middleware' => 'auth'], function () {
 		Route::get('/filter/mingguan',[MingguanController::class,'laporan'])->name('api.weekly');
 		Route::get('/kode',[KodeController::class,'indextable'])->name('api.kode');
 		Route::get('/detail/komisi',[DetailKomisiController::class,'indextable'])->name('api.detail.komisi');
+		Route::get('/pepanthan',[PepanthanController::class,'indexAPI'])->name('api.index.pepanthan');
+		Route::get('/personaliaPepanthan',[PepanthanController::class,'indexPersonaliaAPI'])->name('api.pepanthan.personalia');
+		Route::get('/rencanarealisasiPepanthan',[PepanthanController::class,'indexRencanaRealisasiAPI'])->name('api.pepanthan.rencanarealisasi');
+		Route::get('/evaluasiPepanthan',[PepanthanController::class,'indexEvaluasiAPI'])->name('api.pepanthan.evaluasi');
+
 	});
 	// Edit & Hapus
 
@@ -132,6 +163,30 @@ Route::group(['middleware' => 'auth'], function () {
 	Route::post('/evaluasi/update', [EvaluasiController::class, 'update'])->name('update.evaluasi');
 	Route::get('/evaluasi/delete/{id}', [EvaluasiController::class, 'delete'])->name('delete.evaluasi');
 
+	// Pepanthan
+	Route::get('pepanthan/{encryptedId}',[PepanthanController::class,'edit'])->name('pepanthan.edit');
+	Route::post('pepanthan/update',[PepanthanController::class,'save'])->name('pepanthan.save');
+	Route::get('pepanthan/delete/{id}',[PepanthanController::class,'hapus'])->name('pepanthan.hapus');
+
+	// Personalia Pepanthan
+	Route::get('personalia-pepanthan/{encryptedId}',[PepanthanController::class,'editPersonalia'])->name('personalia.pepanthan');
+	Route::post('personalia-pepanthan/update',[PepanthanController::class,'savePersonalia'])->name('personalia.pepathanSave');
+	Route::get('personalia-pepanthan/delete/{id}',[PepanthanController::class,'hapusPersonalia'])->name('personalia.pepanthanHapus');
+
+	// Rencana Realisasi Pepanthan
+	Route::get('rencana-realisasi-pepanthan/{encryptedId}',[PepanthanController::class,'editRera'])->name('rencanarealisasi.pepanthanAdd');
+	Route::post('rencana-realisasi-pepanthan/update',[PepanthanController::class,'updateRera'])->name('rencanarealisasi.pepathanSave');
+	Route::get('rencana-realisasi-pepanthan/delete/{id}',[PepanthanController::class,'hapusRencanaRealisasi'])->name('rencanarealisasi.pepanthanHapus');
+
+	// Evaluasi
+	Route::get('evaluasi-pepanthan/{encryptedId}',[PepanthanController::class,'editEvaluasi'])->name('evaluasi.pepanthanEdit');
+	Route::post('evaluasi-pepanthan/update',[PepanthanController::class,'updateEvaluasi'])->name('evaluasi.pepathanSave');
+	Route::get('evaluasi-pepanthan/delete/{id}',[PepanthanController::class,'hapusEvaluasi'])->name('evaluasi.pepanthanHapus');
+
+
+	
+
+
 
 	
 
@@ -141,9 +196,9 @@ Route::group(['middleware' => 'auth'], function () {
 
 
     Route::get('/', [HomeController::class, 'home']);
-	Route::get('dashboard', function () {
+	Route::get('home', function () {
 		return view('dashboard');
-	})->name('dashboard');
+	})->name('home');
 
 	Route::get('billing', function () {
 		return view('billing');

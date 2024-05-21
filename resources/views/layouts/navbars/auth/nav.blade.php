@@ -1,9 +1,32 @@
 <!-- Navbar -->
 @php
-$path = Request::path(); // Mendapatkan path URL
-$parts = explode('/', $path); // Membagi string berdasarkan tanda /
-$firstPart = $parts[0]; // Mengambil elemen pertama dari array
+$path = Request::path(); 
+$parts = explode('/', $path); 
+$firstPart = $parts[0];
 @endphp
+<style>
+    #downloadButton {
+  background-color: #4c72af;
+  border: none; /* Menghapus border */
+  color: white; /* Warna teks */
+  padding: 10px 20px; /* Padding di dalam tombol */
+  text-align: center; /* Teks di tengah tombol */
+  text-decoration: none; /* Menghapus garis bawah */
+  display: inline-block; /* Membuat tombol menjadi inline block */
+  font-size: 16px; /* Ukuran font */
+  margin: 4px 2px; /* Margin antara tombol */
+  cursor: pointer; /* Mengubah kursor saat di atas tombol */
+  border-radius: 5px; /* Membuat sudut tombol melengkung */
+  transition-duration: 0.4s; /* Animasi saat hover */
+}
+
+#downloadButton:hover {
+  background-color: #5b83c3; /* Warna latar belakang saat hover */
+  color: white; /* Warna teks saat hover */
+}
+</style>
+
+
 
 <nav class="navbar navbar-main navbar-expand-lg px-0 mx-4 shadow-none border-radius-xl" id="navbarBlur" navbar-scroll="true">
     <div class="container-fluid py-1 px-3">
@@ -24,7 +47,7 @@ $firstPart = $parts[0]; // Mengambil elemen pertama dari array
                 <div class="card-body">
                     <div class="nav-item d-flex align-self-end">
                         <div class="input-group">
-                            <select id="tahun_download" class="form-control tahun_download ">
+                            <select id="tahunSelect" class="form-control tahunSelect ">
                                 <?php
                                 $earliest_year = 2019;
                                 foreach (range(date('Y'), $earliest_year) as $x) {
@@ -33,9 +56,8 @@ $firstPart = $parts[0]; // Mengambil elemen pertama dari array
                                 ?>
                             </select>
                         </div> &nbsp;
-                        <a href="https://www.creative-tim.com/product/soft-ui-dashboard-laravel" target="_blank" class="btn btn-primary active mb-0 text-white" role="button" aria-pressed="true" style="width: 200%;">
-                            Download Laporan
-                        </a>
+                        <button type="submit" id="downloadButton">Download</button>
+
                     </div>
                 </div>
             </div>
@@ -64,7 +86,7 @@ $firstPart = $parts[0]; // Mengambil elemen pertama dari array
                 <i class="fa fa-cog fixed-plugin-button-nav cursor-pointer"></i>
                 </a>
             </li>
-            <li class="nav-item dropdown pe-2 d-flex align-items-center">
+            {{-- <li class="nav-item dropdown pe-2 d-flex align-items-center">
                 <a href="javascript:;" class="nav-link text-body p-0" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
                 <i class="fa fa-bell cursor-pointer"></i>
                 </a>
@@ -136,9 +158,39 @@ $firstPart = $parts[0]; // Mengambil elemen pertama dari array
                     </a>
                 </li>
                 </ul>
-            </li>
+            </li> --}}
             </ul>
         </div>
     </div>
 </nav>
 <!-- End Navbar -->
+
+{{-- @section('js_script') --}}
+<script>
+    document.getElementById('downloadButton').addEventListener('click', function() {
+        var tahun_laporan = document.getElementById('tahunSelect').value;
+        window.location.href = 'download/' + tahun_laporan;
+    });
+
+</script>
+
+<script>
+    const buttons = document.querySelectorAll('.toggle-content');
+    const contentSections = document.querySelectorAll('.content-section');
+
+    buttons.forEach(button => {
+        button.addEventListener('click', function() {
+            const contentId = this.getAttribute('data-content');
+
+            contentSections.forEach(section => {
+                section.style.display = 'none';
+            });
+
+            const contentToShow = document.getElementById(contentId);
+            if (contentToShow) {
+                contentToShow.style.display = 'block';
+            }
+        });
+    });
+</script>
+{{-- @endsection --}}

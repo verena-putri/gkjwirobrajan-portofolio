@@ -1,0 +1,38 @@
+<div class="card col-12">
+    <div class="card-header">
+        <h3 class="card-title">Informasi Evaluasi Pepanthan</h3>
+    </div>
+
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row">
+            
+                <div class="col-sm-6">
+                    <a  href={{ route('pepanthan.evaluasi')  }}>
+                        <button type="button" class="btn btn-outline-primary btn-block col-3" style="width: 200px;">
+                            <i class="fa fa-plus">
+                                </i> Tambah
+                        </button>
+                        <br>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+  
+    <div class="card-body">
+        
+            <table class="table table-bordered order-column evaluasi-pepanthan table-hover">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Pepanthan</th>
+                        <th>Hasil Evaluasi</th>
+                        <th>Tahun Evaluasi</th>
+                        <th>Action</th>
+                      
+                    </tr>
+                </thead>
+            </table>
+    </div>
+  </div>

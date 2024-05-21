@@ -26,9 +26,9 @@ class komisiTambahRequest extends FormRequest
         return [
             'nama_komisi' => ['required', 'unique:komisis'],
             'id_bidang' =>['required'],
-            'id_golongan'=>['required'],
-            'detail_tugas'=>['required'],
-            'visi_misi'=>['required'],
+            'id_golongan'=>[''],
+            'detail_tugas'=>[''],
+            'visi_misi'=>[''],
             
         ];
     }
@@ -39,7 +39,7 @@ class komisiTambahRequest extends FormRequest
             'nama_komisi.required' => 'Nama Komisi harus diisi.',
             'id_bidang.required' => 'Nama Bidang harus diisi.',
             'nama_komisi.unique' => 'Nama sudah ada!',
-            'detail.tugas.required'=>'Detail Tugas harus diisi!!'
+            
         ];
     }
 }

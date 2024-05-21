@@ -19,7 +19,7 @@
                 @endif --}}
                 <form method="POST" action="{{ route('simpan.evaluasi') }}">
                     <input type="hidden" name="_token" id="csrf-token" value="{{ Session::token() }}" />
-                    <div class="form-group"  style="width:500px;"   >
+                    <div class="form-group"  style="width:1000px;"   >
                         <label>Komisi</label>
                         <select name="id_komisi" class="form-control @error('id_komisi') is-invalid @enderror" id="nama_komisi">
                             <option value="">--- Pilih ---</option>
@@ -38,7 +38,7 @@
                     </div>
                     <div class="form-group"  style="width:500px;">
                         <label for="hasil_evaluasi">Hasil Evaluasi</label>
-                        <textarea <input type="text" style="height:200px" name="hasil_evaluasi" class="form-control @error('hasil_evaluasi') is-invalid @enderror" id="hasil_evaluasi" value="{{ old('hasil_evaluasi') }}" placeholder="Masukkan Hasil Evaluasi"></textarea>
+                        <textarea type="text" style="height:500px" name="hasil_evaluasi" class="form-control @error('hasil_evaluasi') is-invalid @enderror" id="hasil_evaluasi" value="{{ old('hasil_evaluasi') }}" placeholder="Masukkan Hasil Evaluasi"></textarea>
                         @if($errors->has('hasil_evaluasi'))
                             <span id="hasil-evaluasi-error" class="error invalid-feedback">{{ $errors->first('hasil_evaluasi') }}</span>
                         @endif

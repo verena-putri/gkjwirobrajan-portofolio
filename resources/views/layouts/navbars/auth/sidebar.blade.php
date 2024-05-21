@@ -2,7 +2,7 @@
 <aside class="sidenav navbar navbar-vertical navbar-expand-xs border-0 border-radius-xl my-3 fixed-start ms-3 " id="sidenav-main">
   <div class="sidenav-header">
     <i class="fas fa-times p-3 cursor-pointer text-secondary opacity-5 position-absolute end-0 top-0 d-none d-xl-none" aria-hidden="true" id="iconSidenav"></i>
-    <a class="align-items-center d-flex m-0 navbar-brand text-wrap" href="{{ route('dashboard') }}">
+    <a class="align-items-center d-flex m-0 navbar-brand text-wrap" href="{{ route('home') }}">
         <img src="../assets/img/logoGKJ.png" class="navbar-brand-img h-100" alt="...">
         <span class="ms-3 font-weight-bold">GEREJA KRISTEN JAWA WIROBRAJAN</span>
     </a>
@@ -11,7 +11,7 @@
   <div class="collapse navbar-collapse  px-0 w-auto max-height-vh-100 h-auto" id="sidenav-collapse-main">
     <ul class="navbar-nav">
       <li class="nav-item">
-        <a class="nav-link {{ (Request::is('dashboard') ? 'active' : '') }}" href="{{ url('dashboard') }}">
+        <a class="nav-link {{ (Request::is('home') ? 'active' : '') }}" href="{{ url('home') }}">
           <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
             <svg width="12px" height="12px" viewBox="0 0 45 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
               <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -79,7 +79,7 @@
                     <path d="m14 9.293-6-6-6 6V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5zm-6-.811c1.664-1.673 5.825 1.254 0 5.018-5.825-3.764-1.664-6.691 0-5.018"/>
                 </svg>
             </div>
-            <span class="nav-link-text ms-1">Komisi</span>
+            <span class="nav-link-text ms-1">Komisi & Pepanthan</span>
         </a>
       </li>
     
@@ -120,6 +120,37 @@
             <span class="nav-link-text ms-1">Laporan Keuangan</span>
         </a>
       </li>
+
+
+      <li class="nav-item mt-2">
+        <h6 class="ps-4 ms-2 text-uppercase text-xs font-weight-bolder opacity-6">PEPANTHAN & WILAYAH</h6>
+      </li>
+
+      
+    {{-- Pepanthan --}}
+    <li class="nav-item">
+      <a class="nav-link {{ (Request::is('pepanthan') ? 'active' : '') }}" href="{{ url('pepanthan') }}">
+          <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+              <i class="fas fa-church fa-fw {{ (Request::is('pepanthan') ? 'text-white' : 'text-dark') }}"></i>
+          </div>
+          <span class="nav-link-text ms-1 {{ (Request::is('pepanthan') ? 'text-dark' : 'text-dark') }}">PEPANTHAN</span>
+      </a>
+    </li>
+
+
+      
+      {{-- Wilayah --}}
+      <li class="nav-item">
+        <a class="nav-link {{ (Request::is('detail') ? 'active' : '') }}" href="{{ url('detail') }}">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-map" viewBox="0 0 16 16">
+                  <path fill-rule="evenodd" d="M15.817.113A.5.5 0 0 1 16 .5v14a.5.5 0 0 1-.402.49l-5 1a.5.5 0 0 1-.196 0L5.5 15.01l-4.902.98A.5.5 0 0 1 0 15.5v-14a.5.5 0 0 1 .402-.49l5-1a.5.5 0 0 1 .196 0L10.5.99l4.902-.98a.5.5 0 0 1 .415.103M10 1.91l-4-.8v12.98l4 .8zm1 12.98 4-.8V1.11l-4 .8zm-6-.8V1.11l-4 .8v12.98z"/>
+                </svg>
+            </div>
+            <span class="nav-link-text ms-1">WILAYAH</span>
+        </a>
+    </li>
+    
     
 
      
