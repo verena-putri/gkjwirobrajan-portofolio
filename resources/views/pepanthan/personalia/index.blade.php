@@ -1,14 +1,14 @@
 <style>
 
     table.dataTable th {
-      font-size: 16px;
+      font-size: 18px;
       /* width:50% !important; */
       text-align: center;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     }
     table.dataTable td {
         /* width:100% !important; */
-      font-size: 16px;
+      font-size: 18px;
       text-align: justify;
       white-space: pre-wrap;
       word-wrap: normal;

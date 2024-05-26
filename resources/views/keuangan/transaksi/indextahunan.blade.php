@@ -1,3 +1,4 @@
+
 <div class="card col-12">
     <div class="card-header">
         <h3 class="card-title">Laporan Tahunan</h3>
@@ -9,8 +10,10 @@
             <select id="year" class="form-control filter">
                 <?php
                 $earliest_year = 2019;
-                foreach (range(date('Y'), $earliest_year) as $x) {
-                    print '<option value="'.$x.'">'.$x.'</option>';
+                $current_year = date('Y');
+                foreach (range($current_year, $earliest_year) as $x) {
+                    $selected = ($x == $current_year) ? 'selected' : ''; // Tandai tahun saat ini sebagai terpilih
+                    print '<option value="'.$x.'" '.$selected.'>'.$x.'</option>';
                 }
                 ?>
             </select>
@@ -22,7 +25,7 @@
         <div class="col-md-4">
             <label>Kode Anggaran</label>
             <select id="anggaranKode" class="form-control filter">
-             
+                <option value="">Semua</option>
             </select>
         </div>
 
@@ -32,32 +35,36 @@
 
   
     <div class="card-body">
-        <table class="table table-bordered order-column" id="tahunan">
-            <thead>
-                <tr>
+        <div class="table-responsive">
+            <table class="table table-hover" id="tahunan" style="border:2px solid rgb(159, 199, 197);  overflow-x:auto;">
+                <thead>
                     
-                    <th>Kode</th>
-                    <th>Nama</th>
-                    <th>Januari</th>
-                    <th>Februari</th>
-                    <th>Maret</th>
-                    <th>April</th>
-                    <th>Mei</th>
-                    <th>Juni</th>
-                    <th>Juli</th>
-                    <th>Agustus</th>
-                    <th>September</th>
-                    <th>Oktober</th>
-                    <th>November</th>
-                    <th>Desember</th>
-                    <th>RABG</th>
-                    <th>RABG Perubahan</th>
-                    <th>Komulatif</th>
-                    <th>Realisasi%</th>
-                </tr>
-            </thead>
-            
-        </table>
+                        <th>Kode</th>
+                        <th>Nama</th>
+                        <th>Januari</th>
+                        <th>Februari</th>
+                        <th>Maret</th>
+                        <th>April</th>
+                        <th>Mei</th>
+                        <th>Juni</th>
+                        <th>Juli</th>
+                        <th>Agustus</th>
+                        <th>September</th>
+                        <th>Oktober</th>
+                        <th>November</th>
+                        <th>Desember</th>
+                        <th>RABG</th>
+                        <th>RABG Perubahan</th>
+                        <th>Komulatif</th>
+                        <th>Realisasi%</th>
+                    
+                </thead>
+                
+            </table>
+        
+
+        </div>
+     
     </div>
 
 </div>

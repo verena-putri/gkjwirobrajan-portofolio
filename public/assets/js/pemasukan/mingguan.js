@@ -1,4 +1,5 @@
 $(document).ready(function(){
+    // $('th, td').css('border', '1px solid black');
     function createTable(data) {
         let tableHeader = '<thead><tr><th rowspan="2" id="kode-header">Kode</th><th rowspan="2" id="jenis-header">Jenis Persembahan</th>';
         let tbody = '<tbody>';

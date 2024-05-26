@@ -2,6 +2,11 @@
   .bg-blue {
     background-color: rgb(138, 171, 254);
   }
+  span{
+    font-size:16px;
+  }
+ 
+
 </style>
 
 
@@ -10,7 +15,7 @@
     <i class="fas fa-times p-3 cursor-pointer text-secondary opacity-5 position-absolute end-0 top-0 d-none d-xl-none" aria-hidden="true" id="iconSidenav"></i>
     <a class="align-items-center d-flex m-0 navbar-brand text-wrap" href="{{ route('home') }}">
         <img src="../assets/img/logoGKJ.png" class="navbar-brand-img h-100   bg-light rounded-circle" alt="...">
-        <span class="ms-3 font-weight-bold">GEREJA KRISTEN JAWA WIROBRAJAN</span>
+        <span class="ms-3 font-weight-bold">GKJ WIROBRAJAN</span>
     </a>
   </div>
   <hr class="horizontal dark mt-0">
@@ -146,7 +151,7 @@
 
       
       {{-- Wilayah --}}
-      {{-- <li class="nav-item">
+      <li class="nav-item">
         <a class="nav-link {{ (Request::is('detail') ? 'active' : '') }}" href="{{ url('detail') }}">
             <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-map" viewBox="0 0 16 16">
@@ -156,7 +161,7 @@
             <span class="nav-link-text ms-1">WILAYAH</span>
         </a>
     </li>
-     --}}
+    
     
 
      

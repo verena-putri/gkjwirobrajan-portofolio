@@ -12,6 +12,7 @@
     th, td{
         text-align: left;
         padding: 8px;
+        border:1px solid rgb(159, 199, 197);
     }
 
     table thead th{
@@ -32,6 +33,9 @@
         background-color:  #ffffff;
         z-index: 2;
 
+    }
+    .table.dataTable thead th, .table.dataTable tbody td {
+    border-right: 1px solid  rgb(159, 199, 197) !important;
     }
 
 
@@ -58,7 +62,7 @@
     </div>
 
     <div class="card-body">
-        <div style="overflow-x:auto;">
+        <div style="border:2px solid rgb(159, 199, 197);  overflow-x:auto;">
             <table id="mingguan">
                 <thead>
                     <tr>

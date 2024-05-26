@@ -26,7 +26,7 @@
     </div>
     
     <div class="card-body">
-        <table class="table table-bordered order-column pemasukan">
+        <table class="table pemasukan" style="border:2px solid rgb(159, 199, 197); overflow-x:auto;">
             <thead>
                 <tr>
                     <th>No</th>

@@ -89,12 +89,12 @@
             var nama = $('#darikepada').val();
 
             $('#id_komisi').val(selectKode);
-            if (selectedKodeAnggaran.startsWith('M')) {
+            if (selectedKodeAnggaran.startsWith('M') || selectedKodeAnggaran.startsWith('m')) {
                 $('#uang_masuk').val(jumlahInput);
                 $('#penyerah').val(nama);
                 $('#penerima').val("GKJ Wirobrajan");
                 $('#status').val('Pemasukan');
-            } else if (selectedKodeAnggaran.startsWith('K')) {
+            } else if (selectedKodeAnggaran.startsWith('K') || selectedKodeAnggaran.startsWith('k')) {
                 $('#uang_keluar').val(jumlahInput);
                 $('#penyerah').val("GKJ Wirobrajan");
                 $('#penerima').val(nama);
@@ -319,7 +319,7 @@
                         @endif
                     </div>
 
-                    {{-- <div class="mb-3 w-45">
+                    <div class="mb-3 w-45">
                         <label for="formFileMultiple" class="form-label">Upload Bukti</label>
                         <input class="form-control" type="file" id="formFileMultiple" name="dokumen[]" multiple>
                     </div>
@@ -334,12 +334,12 @@
                         @else
                             <p>Tidak ada file yang diunggah.</p>
                         @endif
-                    </div> --}}
+                    </div>
                   
 
 
-                    <button type="submit" class="btn btn-primary">Submit</button>
-                    <a href="{{ url('/anggaran') }}" class="btn btn-danger">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                    <a href="{{ url('/keuangan') }}" class="btn btn-danger">Batalkan</a>
                 </form>
             </div>
         </div>

@@ -39,13 +39,12 @@ $(document).ready(function () {
      
 
             $('#id_komisi').val(selectKode);
-            if (selectedKodeAnggaran.startsWith('M')) {
-                
+            if (selectedKodeAnggaran.startsWith('M') || selectedKodeAnggaran.startsWith('m')) {
                 $('#status').val('Pemasukan');
-            } else if (selectedKodeAnggaran.startsWith('K')) {
-                
+            } else if (selectedKodeAnggaran.startsWith('K') || selectedKodeAnggaran.startsWith('k')) {
                 $('#status').val("Pengeluaran");
-            } 
+            }
+
         });
     });
 </script>
@@ -227,8 +226,8 @@ $(document).ready(function () {
 
                     <br>
                     <br>
-                    <button type="submit" class="btn btn-primary">Submit</button>
-                    <a href="{{ url('/keuangan') }}" class="btn btn-danger">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                    <a href="{{ url('/keuangan') }}" class="btn btn-danger">Batalkan</a>
                 </form>
             </div>
         </div>

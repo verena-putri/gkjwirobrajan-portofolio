@@ -1,6 +1,28 @@
 @extends('layouts.user_type.auth')
 @section('css_script_bottom')
 <link rel="stylesheet" href="{{ asset('assets/plugins/toastr/toastr.min.css') }}">
+<style>
+  #downloadButton {
+  background-color: rgb(93, 137, 248);
+  border: none; 
+  color: white; 
+  padding: 10px 20px; 
+  text-align: center; 
+  text-decoration: none; 
+  display: inline-block; 
+  font-size: 16px; 
+  margin: 4px 2px; 
+  cursor: pointer; 
+  border-radius: 5px; 
+  transition-duration: 0.4s; 
+  }
+
+#downloadButton:hover {
+background-color: #85b0f5; /* Warna latar belakang saat hover */
+color: white; /* Warna teks saat hover */
+}
+
+</style>
 
 @endsection
 
@@ -635,6 +657,48 @@ $(document).ready(function(){
     </div>
   </div> --}}
   <h3>SELAMAT DATANG, ADMIN</h3>
+  <div class="row my-4">
+    <div class="col-lg-8 col-md-6 mb-md-0 mb-4">
+      <div class="card">
+        <div class="card-header pb-0">
+          <div class="row">
+            <h5>Cara melakukan download Buku Laporan Tahunan</h5>
+            <h6>1. Pilih Tahun buku <b>Laporan</b> yang ingin anda download</h6>
+            <h6>2. Klik tombol download</h6>
+            <h6>3. Selesai. File download anda dalam bentuk word</h6>
+
+            
+        
+              <div class="card-body">
+                  <div class="nav-item d-flex align-self-end">
+                      <div class="input-group">
+                          <select id="tahunSelect" class="form-control tahunSelect ">
+                              <?php
+                              $earliest_year = 2019;
+                              foreach (range(date('Y'), $earliest_year) as $x) {
+                                  print '<option value="'.$x.'">'.$x.'</option>';
+                              }
+                              ?>
+                          </select>
+                      </div> &nbsp;
+                      <button type="submit" id="downloadButton">Download</button>
+
+                  </div>
+              </div>
+              <script>
+                document.getElementById('downloadButton').addEventListener('click', function() {
+                    var tahun_laporan = document.getElementById('tahunSelect').value;
+                    window.location.href = 'download/' + tahun_laporan;
+                });
+            
+              </script>
+       
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </div> 
 
 @endsection
 @push('dashboard')

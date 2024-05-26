@@ -7,12 +7,12 @@
 <link rel="stylesheet" href="{{ asset('assets/plugins/datatables-buttons/css/buttons.bootstrap4.min.css') }}">
 <style>
   table.dataTable th {
-  font-size: 14px;
+  font-size: 18px;
   text-align: center;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 table.dataTable td {
-  font-size: 14px;
+  font-size: 18px;
   text-align: justify;
   white-space: pre-wrap;
   word-wrap: normal;

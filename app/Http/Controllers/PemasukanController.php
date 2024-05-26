@@ -132,7 +132,7 @@ class PemasukanController extends Controller{
                     'penerima' => $row->penerima ? $row->penerima : $row->penerima,
                     'person_entry' => $row->person_entry ? $row->person_entry : $row->person_entry,
                     // 'dokumen' => $row->dokumen ? $row->dokumen : $row->dokumen,
-                    'action' => '<a href="' . url('/transaksi_keuangan/' . encrypt($row->id)) . '" class="edit btn bg-blue btn-sm" style ="width:100px;">Edit</a>'.'<br>'.'<br>'.
+                    'action' => '<a href="' . url('/transaksi_keuangan/' . encrypt($row->id)) . '" class="edit btn bg-blue btn-sm" style ="width:100px; margin-right:4px;">Edit</a>'.
                     '<a href="#" data-id ="'. encrypt($row->id).'"  class="delete btn bg-red btn-sm" style ="width:100px;">Hapus</a>'
                 ];
             }

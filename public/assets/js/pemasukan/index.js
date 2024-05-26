@@ -6,6 +6,7 @@ $(document).ready(function(){
         processing: true,
         serverSide: true,
         searching: false,
+        ordering:false,
         scrollX: true,
         scrollCollapse: true,
         ajax:{
@@ -43,28 +44,26 @@ $(document).ready(function(){
                 extend: 'colvis',
                 columns: ':not(.noVis)'
             },
-            {
-                extend: 'copyHtml5',
-                exportOptions: {
-                    columns: ':visible'
-                }
-            },
-            {
-                extend: 'csvHtml5',
-                exportOptions: {
-                    columns: ':visible'
-                }
-            },
+           
             {
                 extend: 'excelHtml5',
                 exportOptions: {
-                    columns: ':visible'
+                    columns: ':visible:not(:last-child)', 
+                    modifier: {
+                        columnVisibility: ':not(:last-child)' 
+                    }
                 }
             },
             {
                 extend: 'pdfHtml5',
                 exportOptions: {
-                    columns: ':visible',
+                    columns: ':visible:not(:last-child)', 
+                    modifier: {
+                        columnVisibility: ':not(:last-child)' 
+                    }
+                },
+                customize: function(doc) {
+                    doc.pageOrientation = 'landscape';
                 },
             }
         ]

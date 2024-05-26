@@ -1,3 +1,8 @@
+<?php
+use Carbon\Carbon;
+
+$tanggal_transaksi = isset($dataidTersier->tanggal_transaksi) ? Carbon::parse($dataidTersier->tanggal_transaksi)->locale('id')->translatedFormat('d F Y') : old('tanggal_transaksi');
+?>
 @extends('layouts.user_type.auth')
 @section('css_script_bottom')
 <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
@@ -201,7 +206,7 @@
                     <div class="form-group" style="width:500px;">
                         <label for="tanggal_transaksi" class="col-sm-10 col-form-label">Tanggal Transaksi</label>
                         <div class="input-group date col-sm-10" data-target-input="nearest">
-                            <input type="text" class="form-control" id="tanggal_transaksi" name="tanggal_transaksi">
+                            <input type="text" class="form-control" id="tanggal_transaksi" name="tanggal_transaksi" value="{{ $tanggal_transaksi }}">
                             <div  class="input-group-text" style="width:50px">
                                 <span id="icon-kalender"  class="fa fa-calendar"></span>
                             </div>
@@ -329,9 +334,26 @@
                             <span id="penerima-error" class="error invalid-feedback">{{ $errors->first('penerima') }}</span>
                         @endif
                     </div>
+                    <div class="mb-3 w-45">
+                        <label for="formFileMultiple" class="form-label">Upload Bukti</label>
+                        <input class="form-control" type="file" id="formFileMultiple" name="dokumen[]" multiple>
+                    </div>
+                    
+                    <div>
+                        @if(isset($dokumen) && count($dokumen) > 0)
+                            <ul>
+                                @foreach($dokumen as $file)
+                                    <li>{{ $file }}</li>
+                                @endforeach
+                            </ul>
+                        @else
+                            <p>Tidak ada file yang diunggah.</p>
+                        @endif
+                    </div>
+                  
 
-                    <button type="submit" class="btn btn-primary">Submit</button>
-                    <a href="{{ url('/keuangan') }}" class="btn btn-danger">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                    <a href="{{ url('/keuangan') }}" class="btn btn-danger">Batalkan</a>
                 </form>
             </div>
         </div>

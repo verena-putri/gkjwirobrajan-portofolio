@@ -88,8 +88,8 @@
                     
                     <br>
                     <br>
-                    <button type="submit" class="btn btn-primary">Submit</button>
-                    <a href="{{ url('/kode') }}" class="btn btn-danger">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                    <a href="{{ url('/kode') }}" class="btn btn-danger">Batalkan</a>
                 </form>
             </div>
         </div>

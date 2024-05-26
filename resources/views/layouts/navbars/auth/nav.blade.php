@@ -5,24 +5,9 @@ $parts = explode('/', $path);
 $firstPart = $parts[0];
 @endphp
 <style>
-    #downloadButton {
-    background-color: rgb(120, 158, 253);
-    border: none; 
-    color: white; 
-    padding: 10px 20px; 
-    text-align: center; 
-    text-decoration: none; 
-    display: inline-block; 
-    font-size: 16px; 
-    margin: 4px 2px; 
-    cursor: pointer; 
-    border-radius: 5px; 
-    transition-duration: 0.4s; 
-    }
 
-#downloadButton:hover {
-  background-color: #85b0f5; /* Warna latar belakang saat hover */
-  color: white; /* Warna teks saat hover */
+.navbar{
+    font-size: 18px;
 }
 </style>
 
@@ -43,24 +28,6 @@ $firstPart = $parts[0];
         </nav>
         <div class="collapse navbar-collapse mt-sm-0 mt-2 me-md-0 me-sm-4 d-flex justify-content-end" id="navbar"> 
  
-            <div class="card shadow-lg rounded">
-                <div class="card-body">
-                    <div class="nav-item d-flex align-self-end">
-                        <div class="input-group">
-                            <select id="tahunSelect" class="form-control tahunSelect ">
-                                <?php
-                                $earliest_year = 2019;
-                                foreach (range(date('Y'), $earliest_year) as $x) {
-                                    print '<option value="'.$x.'">'.$x.'</option>';
-                                }
-                                ?>
-                            </select>
-                        </div> &nbsp;
-                        <button type="submit" id="downloadButton">Download</button>
-
-                    </div>
-                </div>
-            </div>
             
             <div class="ms-md-3 pe-md-3 d-flex align-items-center">
    
@@ -166,13 +133,7 @@ $firstPart = $parts[0];
 <!-- End Navbar -->
 
 {{-- @section('js_script') --}}
-<script>
-    document.getElementById('downloadButton').addEventListener('click', function() {
-        var tahun_laporan = document.getElementById('tahunSelect').value;
-        window.location.href = 'download/' + tahun_laporan;
-    });
 
-</script>
 
 <script>
     const buttons = document.querySelectorAll('.toggle-content');
