@@ -183,18 +183,6 @@ Route::group(['middleware' => 'auth'], function () {
 	Route::post('evaluasi-pepanthan/update',[PepanthanController::class,'updateEvaluasi'])->name('evaluasi.pepathanSave');
 	Route::get('evaluasi-pepanthan/delete/{id}',[PepanthanController::class,'hapusEvaluasi'])->name('evaluasi.pepanthanHapus');
 
-
-	
-
-
-
-	
-
-
-
-
-
-
     Route::get('/', [HomeController::class, 'home']);
 	Route::get('home', function () {
 		return view('dashboard');

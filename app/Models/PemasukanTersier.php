@@ -19,7 +19,8 @@ class PemasukanTersier extends Model
         'tanggal_entry',
         'penyerah',
         'penerima',
-        'person_entry'
+        'person_entry',
+        // 'dokumen'
     ];
 
     public function pemasukanSekunder(){

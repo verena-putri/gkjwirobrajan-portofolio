@@ -1,9 +1,15 @@
+<style>
+  .bg-blue {
+    background-color: rgb(138, 171, 254);
+  }
+</style>
 
-<aside class="sidenav navbar navbar-vertical navbar-expand-xs border-0 border-radius-xl my-3 fixed-start ms-3 " id="sidenav-main">
+
+<aside class="sidenav  bg-blue navbar navbar-vertical navbar-expand-xs border-0 border-radius-xl my-3 fixed-start ms-3 " id="sidenav-main">
   <div class="sidenav-header">
     <i class="fas fa-times p-3 cursor-pointer text-secondary opacity-5 position-absolute end-0 top-0 d-none d-xl-none" aria-hidden="true" id="iconSidenav"></i>
     <a class="align-items-center d-flex m-0 navbar-brand text-wrap" href="{{ route('home') }}">
-        <img src="../assets/img/logoGKJ.png" class="navbar-brand-img h-100" alt="...">
+        <img src="../assets/img/logoGKJ.png" class="navbar-brand-img h-100   bg-light rounded-circle" alt="...">
         <span class="ms-3 font-weight-bold">GEREJA KRISTEN JAWA WIROBRAJAN</span>
     </a>
   </div>
@@ -26,11 +32,11 @@
               </g>
             </svg>
           </div>
-          <span class="nav-link-text ms-1">Detail Informasi</span>
+          <span class="nav-link-text ms-1">Home</span>
         </a>
       </li>
       <li class="nav-item mt-2">
-        <h6 class="ps-4 ms-2 text-uppercase text-xs font-weight-bolder opacity-6">Laporan Bendahara</h6>
+        <h4 class="ps-4 ms-2 text-uppercase text-xs font-weight-bolder text-dark opacity-6">Laporan Bendahara</h4>
       </li>
       {{-- Laporan Keuangan --}}
       <li class="nav-item">
@@ -79,7 +85,7 @@
                     <path d="m14 9.293-6-6-6 6V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5zm-6-.811c1.664-1.673 5.825 1.254 0 5.018-5.825-3.764-1.664-6.691 0-5.018"/>
                 </svg>
             </div>
-            <span class="nav-link-text ms-1">Komisi & Pepanthan</span>
+            <span class="nav-link-text ms-1">Komisi</span>
         </a>
       </li>
     
@@ -140,7 +146,7 @@
 
       
       {{-- Wilayah --}}
-      <li class="nav-item">
+      {{-- <li class="nav-item">
         <a class="nav-link {{ (Request::is('detail') ? 'active' : '') }}" href="{{ url('detail') }}">
             <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-map" viewBox="0 0 16 16">
@@ -150,7 +156,7 @@
             <span class="nav-link-text ms-1">WILAYAH</span>
         </a>
     </li>
-    
+     --}}
     
 
      

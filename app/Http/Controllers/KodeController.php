@@ -53,7 +53,7 @@ class KodeController extends Controller
             $encryptedId = Crypt::encrypt($row->id); 
             $btn = '<a href="'.url('/kode/'.$encryptedId).'" class="edit btn btn-primary btn-sm">Edit</a>';
             $btn .= '&nbsp';
-            $btn .= '<a href="'.url('/kode/delete/'.$encryptedId).'" onclick="return confirm(\'Anda yakin akan menghapus kode anggaran '.$row->kode_anggaran.'-'.$row->nama_anggaran.'?\')" class="edit btn btn-danger btn-sm">Hapus</a>';
+            $btn .= '<a href="#" data-id="'.$encryptedId.'" class="delete_kode btn btn-danger btn-sm">Hapus</a>';
             $row->action = $btn;
             // dd($row);
             return $row;

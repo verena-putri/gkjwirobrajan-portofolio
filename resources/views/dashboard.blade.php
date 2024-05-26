@@ -1,5 +1,24 @@
 @extends('layouts.user_type.auth')
+@section('css_script_bottom')
+<link rel="stylesheet" href="{{ asset('assets/plugins/toastr/toastr.min.css') }}">
 
+@endsection
+
+@section('js_script')
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script>
+      var successMsg = "{{ session()->get('success') }}";
+
+</script>
+<script src="{{ asset('assets/plugins/toastr/toastr.min.js') }}"></script>
+<script>
+$(document).ready(function(){
+      if (successMsg) {
+        toastr.success(successMsg)
+    }
+})
+</script>
+@endsection
 @section('content')
 
   {{-- <div class="row">

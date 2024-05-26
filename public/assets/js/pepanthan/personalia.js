@@ -4,10 +4,13 @@ $(document).ready(function(){
         $('.personalia_pepanthan').DataTable({
             processing: true,
             serverSide: true,
+            scrollX: true,
+            scrollY:true,
+            scrollCollapse: true,
             ajax: {
                 url:"api/personaliaPepanthan"
             },
-            scrollX:true,
+
             columns: [
                 {data: 'no', name: 'no'},
                 {
@@ -68,7 +71,8 @@ $(document).ready(function(){
                 }
             });
         });
-    
+
+            
     });
     
     

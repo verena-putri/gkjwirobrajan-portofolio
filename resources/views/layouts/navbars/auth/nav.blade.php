@@ -6,22 +6,22 @@ $firstPart = $parts[0];
 @endphp
 <style>
     #downloadButton {
-  background-color: #4c72af;
-  border: none; /* Menghapus border */
-  color: white; /* Warna teks */
-  padding: 10px 20px; /* Padding di dalam tombol */
-  text-align: center; /* Teks di tengah tombol */
-  text-decoration: none; /* Menghapus garis bawah */
-  display: inline-block; /* Membuat tombol menjadi inline block */
-  font-size: 16px; /* Ukuran font */
-  margin: 4px 2px; /* Margin antara tombol */
-  cursor: pointer; /* Mengubah kursor saat di atas tombol */
-  border-radius: 5px; /* Membuat sudut tombol melengkung */
-  transition-duration: 0.4s; /* Animasi saat hover */
-}
+    background-color: rgb(120, 158, 253);
+    border: none; 
+    color: white; 
+    padding: 10px 20px; 
+    text-align: center; 
+    text-decoration: none; 
+    display: inline-block; 
+    font-size: 16px; 
+    margin: 4px 2px; 
+    cursor: pointer; 
+    border-radius: 5px; 
+    transition-duration: 0.4s; 
+    }
 
 #downloadButton:hover {
-  background-color: #5b83c3; /* Warna latar belakang saat hover */
+  background-color: #85b0f5; /* Warna latar belakang saat hover */
   color: white; /* Warna teks saat hover */
 }
 </style>
@@ -68,7 +68,7 @@ $firstPart = $parts[0];
             <ul class="navbar-nav  justify-content-end">
             <li class="nav-item d-flex align-items-center">
                 <a href="{{ url('/logout')}}" class="nav-link text-body font-weight-bold px-0">
-                    <i class="fa fa-user me-sm-1"></i>
+                    <i class="fa fa-sign-out me-sm-1"></i>
                     <span class="d-sm-inline d-none">Keluar</span>
                 </a>
             </li>
@@ -81,11 +81,11 @@ $firstPart = $parts[0];
                 </div>
                 </a>
             </li>
-            <li class="nav-item px-3 d-flex align-items-center">
+            {{-- <li class="nav-item px-3 d-flex align-items-center">
                 <a href="javascript:;" class="nav-link text-body p-0">
                 <i class="fa fa-cog fixed-plugin-button-nav cursor-pointer"></i>
                 </a>
-            </li>
+            </li> --}}
             {{-- <li class="nav-item dropdown pe-2 d-flex align-items-center">
                 <a href="javascript:;" class="nav-link text-body p-0" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
                 <i class="fa fa-bell cursor-pointer"></i>

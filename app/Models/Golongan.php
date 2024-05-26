@@ -21,7 +21,7 @@ class Golongan extends Model
         return $this->hasMany(Komisi::class);
     }
     public function kode(){
-        return $this->hasMany(Kode::class);
+        return $this->hasMany(Kode::class,'id_golongan','id');
     }
 
 

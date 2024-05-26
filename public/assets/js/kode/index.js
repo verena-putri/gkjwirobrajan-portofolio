@@ -71,6 +71,26 @@ $(document).ready(function(){
     $('#tahun_kode').change(function(){
         table.ajax.reload(); // Reload tabel saat nilai dropdown berubah
     });
+    $(document).on('click', '.delete_kode', function(e) {
+        e.preventDefault();
+        var encryptedId = $(this).data('id');
+        var url = "/kode/delete/" + encryptedId;
+        
+        Swal.fire({
+            title: 'Anda yakin akan menghapus?',
+            text: "Anda tidak akan dapat mengembalikan ini!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Ya, hapus!',
+            cancelButtonText: 'Batal'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href =url;
+            }
+        });
+    });
 
 
 

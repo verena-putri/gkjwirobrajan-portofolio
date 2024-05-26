@@ -150,6 +150,7 @@
                 {{ implode('', $errors->all('<div>:message</div>')) }}
                 @endif --}}
                 <form method="POST" action="{{ route('save.trpemasukan') }}">
+                    @csrf
                     <input type="hidden" name="_token" id="csrf-token" value="{{ Session::token() }}" />                  
                     {{-- penyerah KEGIATAN --}}                    
                     <div class="form-group"  style="width:500px;display:none;">
@@ -179,7 +180,7 @@
                         </select>
                     </div>
 
-                    <div class="form-group" style="width:500px;">
+                    <div class="form-group w-45">
                         <label>Tahun</label>
                         <select name="tahun" class="form-control @error('tahun') is-invalid @enderror" id="tahun">
                             @php
@@ -196,7 +197,7 @@
                         @endif
                     </div>
                     
-                    <div class="form-group" style="width:500px;">
+                    <div class="form-group w-45">
                         <label for="tanggal_entry" class="col-sm-10 col-form-label">Tanggal Entry</label>
                         <div class="input-group date col-sm-10" data-target-input="nearest">
                             <input type="text" class="form-control" id="tanggal_entry" name="tanggal_entry">
@@ -207,7 +208,7 @@
                         
                     </div>
 
-                    <div class="form-group" style="width:500px;">
+                    <div class="form-group w-45">
                         <label for="tanggal_transaksi" class="col-sm-10 col-form-label">Tanggal Transaksi</label>
                         <div class="input-group date col-sm-10" data-target-input="nearest">
                             <input type="text" class="form-control" id="tanggal_transaksi" name="tanggal_transaksi">
@@ -217,7 +218,7 @@
                         </div>
                     </div>
 
-                    <div class="form-group"  style="width:500px;">
+                    <div class="form-group w-45">
                         <label for="person_entry">Dibukukan Oleh</label>
                         <input type="text" name="person_entry" class="form-control @error('person_entry') is-invalid @enderror" id="person_entry" value="{{ old('person_entry') }}" placeholder="Dibukukan Oleh:.....">
                         @if($errors->has('person_entry'))
@@ -225,7 +226,7 @@
                         @endif
                     </div>
 
-                    <div class="form-group"  style="width:500px;">
+                    <div class="form-group w-45">
                         <label for="darikepada">Dari/Kepada</label>
                         <input type="text" name="darikepada" class="form-control @error('darikepada') is-invalid @enderror" id="darikepada" value="{{ old('darikepada') }}" placeholder="Dari/ Kepada">
                         @if($errors->has('darikepada'))
@@ -233,7 +234,7 @@
                         @endif
                     </div>
 
-                    <div class="form-group"  style="width:500px;">
+                    <div class="form-group w-45">
                         <label for="keterangan">Uraian</label>
                         <input type="text" name="keterangan" class="form-control @error('keterangan') is-invalid @enderror" id="keterangan" value="{{ old('keterangan') }}" placeholder="Keterangan">
                         @if($errors->has('keterangan'))
@@ -243,7 +244,7 @@
 
                     {{-- JUMLAH ANGGARAN --}}
                     <label for="jumlah">Jumlah</label>
-                    <div class="input-group" style="width:500px;">
+                    <div class="input-group w-45">
                         <div class="input-group-prepend">
                             <span class="input-group-text">Rp</span>
                         </div>
@@ -258,7 +259,7 @@
 
                     
 
-                    <div class="form-group"  style="width:500px;"   >
+                    <div class="form-group w-45">
                         <label>Kode Anggaran</label>
                         <select name="id_MA" class="form-control @error('id_MA') is-invalid @enderror" id="kode_anggaran">
                             <option value="">--- Pilih ---</option>
@@ -274,7 +275,7 @@
                     </div>
 
                     <label for="uang_masuk">Uang Masuk</label>
-                    <div class="input-group" style="width:500px;" >
+                    <div class="input-group w-45">
                         <div class="input-group-prepend">
                             <span class="input-group-text">Rp</span>
                         </div>
@@ -289,7 +290,7 @@
 
 
                     <label for="uang_keluar">Uang Keluar</label>
-                    <div class="input-group" style="width:500px;">
+                    <div class="input-group w-45">
                         <div class="input-group-prepend">
                             <span class="input-group-text">Rp</span>
                         </div>
@@ -302,7 +303,7 @@
                         </div>
                     </div>
 
-                    <div class="form-group"  style="width:500px;">
+                    <div class="form-group w-45">
                         <label for="penyerah">Dari</label>
                         <input type="text" name="penyerah" class="form-control @error('penyerah') is-invalid @enderror" id="penyerah" value="{{ old('penyerah') }}" placeholder="Yang Menyerahkan Dana" readonly>
                         @if($errors->has('penyerah'))
@@ -310,13 +311,32 @@
                         @endif
                     </div>
 
-                    <div class="form-group"  style="width:500px;">
+                    <div class="form-group w-45">
                         <label for="penerima">Kepada</label>
                         <input type="text" name="penerima" class="form-control @error('penerima') is-invalid @enderror" id="penerima" value="{{ old('penerima') }}" placeholder="Yang Menerima Dana" readonly>
                         @if($errors->has('penerima'))
                             <span id="penerima-error" class="error invalid-feedback">{{ $errors->first('penerima') }}</span>
                         @endif
                     </div>
+
+                    {{-- <div class="mb-3 w-45">
+                        <label for="formFileMultiple" class="form-label">Upload Bukti</label>
+                        <input class="form-control" type="file" id="formFileMultiple" name="dokumen[]" multiple>
+                    </div>
+                    
+                    <div>
+                        @if(isset($dokumen) && count($dokumen) > 0)
+                            <ul>
+                                @foreach($dokumen as $file)
+                                    <li>{{ $file }}</li>
+                                @endforeach
+                            </ul>
+                        @else
+                            <p>Tidak ada file yang diunggah.</p>
+                        @endif
+                    </div> --}}
+                  
+
 
                     <button type="submit" class="btn btn-primary">Submit</button>
                     <a href="{{ url('/anggaran') }}" class="btn btn-danger">Cancel</a>

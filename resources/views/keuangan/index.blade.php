@@ -30,7 +30,12 @@ table .tables{
     width : 100px;
     
 }
-
+.bg-blue {
+    background-color: rgb(126, 161, 248);
+}
+.bg-red {
+    background-color: rgb(253, 118, 118);
+}
 
 
 </style>
@@ -69,17 +74,25 @@ table .tables{
 
 
 @endsection
+
 @section('content')
 <div class="content-header">
     <div class="container-fluid">
-            <div class="row">
-                <div class="col-sm-2">
+            <div class="row d-flex flex-row">
+                <div class="col-sm-2 mr-10">
                     <a href="{{ route('tambah.pemasukan') }}">
                         <button type="button" class="btn btn-outline-primary btn-block col-11" style="width: 200px;">
                             <i class="fa fa-plus"></i> Tambah RABG
                         </button>
                     </a>
-                </div>&nbsp;&nbsp;&nbsp;
+                </div>
+                &nbsp;
+                &nbsp;
+                &nbsp;
+                &nbsp;
+                &nbsp;
+                &nbsp;
+              
                 <div class="col-sm-2">
                     <a href="{{ route('add.trpemasukan') }}">
                         <button type="button" class="btn btn-outline-primary btn-block col-11" style="width: 200px;">
@@ -97,8 +110,8 @@ table .tables{
     <div class="card-body">
         <div class="container-fluid">
             <div class="row">
-                <div class="nav-wrapper position-relative end-0">
-                    <ul class="nav nav-pills nav-fill p-1" role="tablist">
+                <div class="nav-wrapper position-relative">
+                    <ul style="background-color:rgb(126, 161, 248);" class="nav nav-pills nav-fill p-1 text-white font-weight-bold" role="tablist">
                       <li class="nav-item">
                         <a class="nav-link mb-0 px-0 py-1 active" data-bs-toggle="tab" href="#transaksi" role="tab" aria-controls="preview" aria-selected="true">
                         <i class="ni ni-money-coins text-sm me-2"></i> Transaksi
@@ -227,7 +240,7 @@ table .tables{
                             
                             <div class="card-body">
                                 
-                                    <table class="table table-bordered order-column transaksi table-hover">
+                                    <table class="table table-bordered order-column transaksi table-hover" style="width:250%">
                                         <thead>
                                             <tr>
                                                 <th>No</th>
@@ -241,6 +254,7 @@ table .tables{
                                                 <th>Sumber Dari</th>
                                                 <th>Kepada</th>
                                                 <th>Entry</th>
+                                                {{-- <th>Dokumen</th> --}}
                                                 <th></th>
                                             </tr>
                                         </thead>

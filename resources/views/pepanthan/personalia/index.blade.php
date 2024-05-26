@@ -1,3 +1,22 @@
+<style>
+
+    table.dataTable th {
+      font-size: 16px;
+      /* width:50% !important; */
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    }
+    table.dataTable td {
+        /* width:100% !important; */
+      font-size: 16px;
+      text-align: justify;
+      white-space: pre-wrap;
+      word-wrap: normal;
+      width: 100px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    }
+
+</style>
 <div class="card col-12">
     <div class="card-header">
         <h3 class="card-title">Informasi Personalia Pepanthan</h3>

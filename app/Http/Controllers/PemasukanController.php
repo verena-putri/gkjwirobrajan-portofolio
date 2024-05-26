@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+setlocale(LC_TIME, 'IND');
 use Illuminate\Http\Request;
 use Illuminate\Support\MessageBag;
 use Illuminate\Support\Facades\Crypt;
@@ -20,11 +20,8 @@ use Carbon\carbon;
 use DataTables;
 
 
-class PemasukanController extends Controller
-{
-    
- 
-    
+
+class PemasukanController extends Controller{
     private $tahun;
     public function transaksiApi(Request $request){
         $no = 0;
@@ -124,8 +121,8 @@ class PemasukanController extends Controller
             foreach ($data as $row) {
                 $result[] = [
                     'no' => ++$no,
-                    'tanggal_entry'=>$row->tanggal_entry ? \Carbon\Carbon::parse($row->tanggal_entry)->format('d-m-Y') : '-',
-                    'tanggal_transaksi' => $row->tanggal_transaksi ? \Carbon\Carbon::parse($row->tanggal_transaksi)->format('d-m-Y') : '-',
+                    'tanggal_entry' => $row->tanggal_entry ? \Carbon\Carbon::parse($row->tanggal_entry)->formatLocalized('%d %B %Y') : '-',
+                    'tanggal_transaksi' => $row->tanggal_transaksi ? \Carbon\Carbon::parse($row->tanggal_transaksi)->formatLocalized('%d %B %Y') : '-',
                     'kode_anggaran' => $row->pemasukanSekunder->pemasukanPrimer->kode ? $row->pemasukanSekunder->pemasukanPrimer->kode->kode_anggaran : '-',
                     'nama_pemasukan' => $row->pemasukanSekunder->pemasukanPrimer->kode ? $row->pemasukanSekunder->pemasukanPrimer->kode->nama_anggaran :'-',
                     'keterangan' => $row->keterangan ? $row->keterangan : $row->keterangan,
@@ -134,8 +131,9 @@ class PemasukanController extends Controller
                     'penyerah' => $row->penyerah ? $row->penyerah : $row->penyerah,
                     'penerima' => $row->penerima ? $row->penerima : $row->penerima,
                     'person_entry' => $row->person_entry ? $row->person_entry : $row->person_entry,
-                    'action' => '<a href="' . url('/transaksi_keuangan/' . encrypt($row->id)) . '" class="edit btn btn-primary btn-sm" style ="width:100px;">Edit</a>'.'<br>'.'<br>'.
-                    '<a href="#" data-id ="'. encrypt($row->id).'"  class="delete btn btn-danger btn-sm" style ="width:100px;">Hapus</a>'
+                    // 'dokumen' => $row->dokumen ? $row->dokumen : $row->dokumen,
+                    'action' => '<a href="' . url('/transaksi_keuangan/' . encrypt($row->id)) . '" class="edit btn bg-blue btn-sm" style ="width:100px;">Edit</a>'.'<br>'.'<br>'.
+                    '<a href="#" data-id ="'. encrypt($row->id).'"  class="delete btn bg-red btn-sm" style ="width:100px;">Hapus</a>'
                 ];
             }
             $start = $request->get('start');
@@ -225,7 +223,7 @@ class PemasukanController extends Controller
         $tahun = $request->input('year');
         $kodeanggaran = Kode::where('tahun_kode', $tahun)->get();
 
-        return response()->json($kodeAnggaran);
+        return response()->json($kodeanggaran);
     }
     public function getKodeForAnggaran(Request $request){
         $tahun = $request->input('tahun');
@@ -452,6 +450,16 @@ class PemasukanController extends Controller
         
             $id = $pemasukanSekunder->id;
         }
+        $pathsToFiles = [];
+        if ($request->hasFile('dokumen')) {
+            $files = $request->file('dokumen');
+            foreach ($files as $file) {
+                $fileName = time() . '_' . $file->getClientOriginalName();
+                $file->move(public_path('uploads'), $fileName);
+                $pathsToFiles[] = 'uploads/' . $fileName;
+            }
+        }
+        $dokumenString = implode(',', $pathsToFiles);
         
         $param_tersier = [
             'id_pemasukan_sekunder' => $id,
@@ -462,6 +470,7 @@ class PemasukanController extends Controller
             'penyerah' => $request->penyerah,
             'penerima' => $request->penerima,
             'person_entry' => $request->person_entry,
+            'dokumen' => $dokumenString,
         ];
     
         PemasukanTersier::create($param_tersier);
@@ -487,7 +496,7 @@ class PemasukanController extends Controller
         $months = array(
             'Januari' => 1, 'Februari' => 2, 'Maret' => 3, 'April' => 4,
             'Mei' => 5, 'Juni' => 6, 'Juli' => 7, 'Augustus' => 8,
-            'September' => 9, 'Oktober' => 10, 'November' => 11, 'Desember' => 12
+            'September' => 9, 'Oktober' => 10, 'November' => 11, 'Desember' => 11
         );
         
         return $months[$monthName];

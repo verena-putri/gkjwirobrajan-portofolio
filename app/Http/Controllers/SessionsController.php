@@ -23,11 +23,11 @@ class SessionsController extends Controller
         if(Auth::attempt($attributes))
         {
             session()->regenerate();
-            return redirect('home')->with(['success'=>'You are logged in.']);
+            return redirect('home')->with(['success'=>'Anda Berhasil Login']);
         }
         else{
 
-            return back()->withErrors(['email'=>'Email or password invalid.']);
+            return back()->withErrors(['email'=>'username atau password salah!']);
         }
     }
     
@@ -36,6 +36,6 @@ class SessionsController extends Controller
 
         Auth::logout();
 
-        return redirect('/login')->with(['success'=>'You\'ve been logged out.']);
+        return redirect('/login')->with(['deleted'=>'Anda berhasil Logout']);
     }
 }

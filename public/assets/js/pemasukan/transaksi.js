@@ -63,6 +63,7 @@ $(document).ready(function(){
             {data: 'penyerah', name: 'penyerah'},
             {data: 'penerima', name:'penerima'},
             {data: 'person_entry', name: 'person_entry'},
+            // {data: 'dokumen', name: 'dokumen'},
             {data: 'action', name: 'action'}
 
         ],

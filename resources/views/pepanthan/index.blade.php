@@ -7,30 +7,27 @@
 <link rel="stylesheet" href="{{ asset('assets/plugins/datatables-buttons/css/buttons.bootstrap4.min.css') }}">
 
 <style>
-.tables{
+.table{
     overflow-x: scroll;
-    width: 100%;
+    max-width: 100%;
 
 }
 table.dataTable th {
-  font-size: 14px;
+  font-size: 20px;
   /* width:50% !important; */
   text-align: center;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 table.dataTable td {
     /* width:100% !important; */
-  font-size: 14px;
+  font-size: 20px;
   text-align: justify;
   white-space: pre-wrap;
   word-wrap: normal;
   width: 100px;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
-table .tables{
-    width : 100px;
-    
-}
+
 
 
 
