@@ -22,7 +22,7 @@
   
     <div class="card-body">
         
-            <table class="table table-bordered order-column evaluasi-pepanthan table-hover">
+            <table class="table evaluasi-pepanthan table-hover"style="border:2px solid rgb(159, 199, 197); overflow-x:auto;">
                 <thead>
                     <tr>
                         <th>No</th>

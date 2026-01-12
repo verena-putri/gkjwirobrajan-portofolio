@@ -20,10 +20,12 @@ $(document).ready(function(){
             lengthMenu: [[10, 25, 50, 100, 200, 300, 400, 500, 1000, -1],
             [10, 25, 50, 100, 200, 300, 400, 500, 1000,  "All"]],
             scrollX: true,
+            scrollY:true,
             scrollCollapse: true,
             ajax: "api/komisi",
             columns: [
                 {data: 'no', name: 'no'},
+                {data: 'action', name: 'action', orderable: false, searchable: false},
                 {
                     data: 'nama_komisi',
                     searchable: true,
@@ -66,7 +68,6 @@ $(document).ready(function(){
                         return data ? data : '_';
                     }
                 },
-                {data: 'action', name: 'action', orderable: false, searchable: false},
             ]
         });
         $(document).on('click', '.delete', function(e) {

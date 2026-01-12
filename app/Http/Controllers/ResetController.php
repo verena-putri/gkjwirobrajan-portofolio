@@ -21,7 +21,7 @@ class ResetController extends Controller
             return redirect()->back()->withErrors(['msg2' => 'You are in a demo version, you can\'t recover your password.']);
         }
         else{
-            $request->validate(['email' => 'required|email']);
+            $request->validate(['email' => 'required']);
 
             $status = Password::sendResetLink(
                 $request->only('email')

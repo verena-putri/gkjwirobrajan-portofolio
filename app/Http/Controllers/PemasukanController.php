@@ -123,11 +123,12 @@ class PemasukanController extends Controller{
                     'no' => ++$no,
                     'tanggal_entry' => $row->tanggal_entry ? \Carbon\Carbon::parse($row->tanggal_entry)->formatLocalized('%d %B %Y') : '-',
                     'tanggal_transaksi' => $row->tanggal_transaksi ? \Carbon\Carbon::parse($row->tanggal_transaksi)->formatLocalized('%d %B %Y') : '-',
-                    'kode_anggaran' => $row->pemasukanSekunder->pemasukanPrimer->kode ? $row->pemasukanSekunder->pemasukanPrimer->kode->kode_anggaran : '-',
+                    // 'kode_anggaran' => $row->pemasukanSekunder->pemasukanPrimer->kode ? $row->pemasukanSekunder->pemasukanPrimer->kode->kode_anggaran : '-',
+                    'kode_anggaran' => $row->pemasukanSekunder->pemasukanPrimer->kode ? ucfirst($row->pemasukanSekunder->pemasukanPrimer->kode->kode_anggaran) : '-',
                     'nama_pemasukan' => $row->pemasukanSekunder->pemasukanPrimer->kode ? $row->pemasukanSekunder->pemasukanPrimer->kode->nama_anggaran :'-',
                     'keterangan' => $row->keterangan ? $row->keterangan : $row->keterangan,
-                    'masuk' => $row->pemasukanSekunder && $row->pemasukanSekunder->pemasukanPrimer && $row->pemasukanSekunder->pemasukanPrimer->kode && $row->pemasukanSekunder->pemasukanPrimer->kode->kode_anggaran[0] == 'M' ? 'Rp. ' . number_format($row->jumlah, 0, ',', '.') : 'Rp. 0',
-                    'keluar' => $row->pemasukanSekunder && $row->pemasukanSekunder->pemasukanPrimer && $row->pemasukanSekunder->pemasukanPrimer->kode && $row->pemasukanSekunder->pemasukanPrimer->kode->kode_anggaran[0] == 'K' ? 'Rp. ' . number_format($row->jumlah, 0, ',', '.') : 'Rp. 0',
+                    'masuk' => $row->pemasukanSekunder && $row->pemasukanSekunder->pemasukanPrimer && $row->pemasukanSekunder->pemasukanPrimer->kode && $row->pemasukanSekunder->pemasukanPrimer->kode->kode_anggaran[0] == 'M' || $row->pemasukanSekunder->pemasukanPrimer->kode->kode_anggaran[0] == 'm' ? 'Rp. ' . number_format($row->jumlah, 0, ',', '.') : 'Rp. 0',
+                    'keluar' => $row->pemasukanSekunder && $row->pemasukanSekunder->pemasukanPrimer && $row->pemasukanSekunder->pemasukanPrimer->kode && $row->pemasukanSekunder->pemasukanPrimer->kode->kode_anggaran[0] == 'K' || $row->pemasukanSekunder->pemasukanPrimer->kode->kode_anggaran[0] == 'k'? 'Rp. ' . number_format($row->jumlah, 0, ',', '.') : 'Rp. 0',
                     'penyerah' => $row->penyerah ? $row->penyerah : $row->penyerah,
                     'penerima' => $row->penerima ? $row->penerima : $row->penerima,
                     'person_entry' => $row->person_entry ? $row->person_entry : $row->person_entry,
@@ -144,8 +145,8 @@ class PemasukanController extends Controller{
             $result = array_slice($result, $start, $length);
 
             foreach ($data as $row) {
-                $totalMasuk += $row->pemasukanSekunder && $row->pemasukanSekunder->pemasukanPrimer && $row->pemasukanSekunder->pemasukanPrimer->kode && $row->pemasukanSekunder->pemasukanPrimer->kode->kode_anggaran[0] == 'M' ? $row->jumlah : 0;
-                $totalKeluar += $row->pemasukanSekunder && $row->pemasukanSekunder->pemasukanPrimer && $row->pemasukanSekunder->pemasukanPrimer->kode && $row->pemasukanSekunder->pemasukanPrimer->kode->kode_anggaran[0] == 'K' ? $row->jumlah : 0;
+                $totalMasuk += $row->pemasukanSekunder && $row->pemasukanSekunder->pemasukanPrimer && $row->pemasukanSekunder->pemasukanPrimer->kode && $row->pemasukanSekunder->pemasukanPrimer->kode->kode_anggaran[0] == 'M' || $row->pemasukanSekunder->pemasukanPrimer->kode->kode_anggaran[0] == 'm' ? $row->jumlah : 0;
+                $totalKeluar += $row->pemasukanSekunder && $row->pemasukanSekunder->pemasukanPrimer && $row->pemasukanSekunder->pemasukanPrimer->kode && $row->pemasukanSekunder->pemasukanPrimer->kode->kode_anggaran[0] == 'K' || $row->pemasukanSekunder->pemasukanPrimer->kode->kode_anggaran[0] == 'k'  ? $row->jumlah : 0;
             }
             
             $totalMasukFormatted = number_format($totalMasuk, 0, ',', '.');
@@ -237,7 +238,8 @@ class PemasukanController extends Controller{
 
         // Query untuk mengambil jumlah masuk berdasarkan tahun dan kode anggaran dimulai dengan 'M'
         $jumlahmasuk = PemasukanTersier::whereHas('pemasukanSekunder.pemasukanPrimer.kode', function ($subsubQuery) use ($tahun) {
-            $subsubQuery->where('kode_anggaran', 'LIKE', 'M%');
+            $subsubQuery->where('kode_anggaran', 'LIKE', 'M %')
+            ->orWhere('kode_anggaran','LIKE','m%');
         })
         ->whereHas('pemasukanSekunder.pemasukanPrimer', function ($subsubQuery) use ($tahun) {
             $subsubQuery->where('tahun', $tahun);
@@ -246,7 +248,8 @@ class PemasukanController extends Controller{
 
         // Query untuk mengambil jumlah keluar berdasarkan tahun dan kode anggaran dimulai dengan 'K'
         $jumlahkeluar = PemasukanTersier::whereHas('pemasukanSekunder.pemasukanPrimer.kode', function ($subsubQuery) use ($tahun) {
-            $subsubQuery->where('kode_anggaran', 'LIKE', 'K%');
+            $subsubQuery->where('kode_anggaran', 'LIKE', 'K%')
+            ->orWhere('kode_anggaran','LIKE','k%');
         })
         ->whereHas('pemasukanSekunder.pemasukanPrimer', function ($subsubQuery) use ($tahun) {
             $subsubQuery->where('tahun', $tahun);
@@ -279,11 +282,13 @@ class PemasukanController extends Controller{
                     $data = $data->where('id_MA', $request->kodeanggaran);
                 }
             }
+
             
-        
         
             $result = [];
             foreach ($data as $row) {
+                
+       
                 $result[] = [
                     'no' => ++$no,
                     'tahun'=>$row->tahun,
@@ -297,10 +302,9 @@ class PemasukanController extends Controller{
                         'Rp. ' . number_format($row->pemasukanSekunder->pemasukanTersier->where('id_pemasukan_sekunder', $row->pemasukanSekunder->id)->sum('jumlah'), 0, ',', '.') :
                         'Rp. 0',
                     'persentase' => $this->calculatePersentase($row),
-                    'action' => '<button class="btn btn-info btn-sm edit-btn" data-id="' . $row->id . '">Edit</button>' .
-                    '<button class="btn btn-danger btn-sm delete-btn" data-id="' . $row->id . '">Hapus</button>',
-                    
-                    
+                    'action' => '<a href="' . url('/rabg/' . encrypt($row->id)) . '" class="edit btn bg-blue btn-sm" style ="width:100px; margin-right:4px;">Edit</a>'.
+                    '<a href="#" data-id ="'. encrypt($row->id).'"  class="delete btn bg-red btn-sm" style ="width:100px;">Hapus</a>'
+                
                 ];
             }
             $start = $request->get('start');
@@ -383,9 +387,6 @@ class PemasukanController extends Controller{
 
         return redirect()->route('keuangan')->with(['Success' => 'Data Berhasil di Tambahkan']);
     }
-
-
-
     public function tambahTransaksi(){
         $title  = "Tambah Transaksi";
         $kode   = Kode::all();
@@ -393,8 +394,6 @@ class PemasukanController extends Controller{
 
         return view('keuangan.transaksi.tambah', compact('title','data','kode'));
     }
-
-
     public function saveTransaksi(pemasukanTersierTambahRequest $request){
         $komisi = $request->id_komisi;
         $status = $request->status;
@@ -512,12 +511,13 @@ class PemasukanController extends Controller{
 
 
     public function editrabg ($id){
-        $title = "Edit RABG";
+        $title = "Form Edit Rencana Anggaran Belanja Gereja (RABG)";
+        $id = decrypt($id);
         $data = PemasukanPrimer::find($id);
         $komisi = Komisi::all();
         $kode = Kode::all();
         $idS  = PemasukanSekunder::with('pemasukanPrimer')->where('id_pemasukan_primer', $id)->first();
-
+        // dd($data);
         return view('keuangan.edit',compact('title','data','komisi','kode','idS'));
 
     }

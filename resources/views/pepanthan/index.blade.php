@@ -7,26 +7,43 @@
 <link rel="stylesheet" href="{{ asset('assets/plugins/datatables-buttons/css/buttons.bootstrap4.min.css') }}">
 
 <style>
-.table{
+/* .table{
     overflow-x: scroll;
     max-width: 100%;
 
 }
 table.dataTable th {
   font-size: 20px;
-  /* width:50% !important; */
+  width:50% !important;
   text-align: center;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-}
+} */
 table.dataTable td {
     /* width:100% !important; */
-  font-size: 20px;
+  /* font-size: 20px; */
   text-align: justify;
   white-space: pre-wrap;
   word-wrap: normal;
-  width: 100px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  /* width: 100px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; */
 }
+.table.dataTable thead th, .table.dataTable tbody td {
+    border-right: 1px solid  rgb(159, 199, 197) !important;
+}
+
+.bg-blue {
+    background-color: rgb(126, 161, 248);
+}
+.bg-red {
+    background-color: rgb(253, 118, 118);
+}
+.nav-pills .nav-item .nav-link {
+    background-color: transparent; /* Menghapus latar belakang pada semua tab */
+}
+.nav-pills .nav-item .nav-link.active {
+    background-color: rgb(138, 171, 254); /* Warna latar belakang gelap */
+}
+
 
 
 
@@ -69,7 +86,6 @@ table.dataTable td {
 
 @endsection
 
-
 @section('content')
 <div class="card card-solid">
     <div class="card-body">
@@ -79,7 +95,7 @@ table.dataTable td {
                     <ul class="nav nav-pills nav-fill p-1" role="tablist">
                       <li class="nav-item">
                         <a class="nav-link mb-0 px-0 py-1 active" data-bs-toggle="tab" href="#pepanthan" role="tab" aria-controls="preview" aria-selected="true">
-                       Pepanthan
+                        Pepanthan
                         </a>
                       </li>
                       <li class="nav-item">

@@ -319,7 +319,7 @@
                         @endif
                     </div>
 
-                    <div class="mb-3 w-45">
+                    {{-- <div class="mb-3 w-45">
                         <label for="formFileMultiple" class="form-label">Upload Bukti</label>
                         <input class="form-control" type="file" id="formFileMultiple" name="dokumen[]" multiple>
                     </div>
@@ -334,7 +334,7 @@
                         @else
                             <p>Tidak ada file yang diunggah.</p>
                         @endif
-                    </div>
+                    </div> --}}
                   
 
 

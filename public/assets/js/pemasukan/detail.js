@@ -11,11 +11,10 @@ $(document).ready(function(){
         toastr.error(deleteMsg)
     }
 
-    // Inisialisasi DataTable dengan konfigurasi responsif
     let table = $('.detail').DataTable({
         processing: true,
         serverSide: true,
-        responsive: true, // Aktifkan responsif
+        responsive: true, 
         scrollX: false, // Matikan scroll-x
         autoWidth: false, // Nonaktifkan otomatis lebar tabel
         fixedColumns: {
@@ -40,9 +39,9 @@ $(document).ready(function(){
             {data: 'waktu', name:'waktu'},
             {data: 'action', name: 'action', orderable: false, searchable: false},
         ],
-        buttons: [
-            'copy', 'csv', 'excel', 'pdf', 'print'
-        ]
+        // buttons: [
+        //     'copy', 'csv', 'excel', 'pdf', 'print'
+        // ]
     });
 
     $('#tahun_detail').change(function(){

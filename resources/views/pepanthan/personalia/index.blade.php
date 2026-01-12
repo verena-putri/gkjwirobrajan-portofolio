@@ -1,19 +1,19 @@
 <style>
 
-    table.dataTable th {
+    /* table.dataTable th {
       font-size: 18px;
       /* width:50% !important; */
       text-align: center;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    }
+    } */
     table.dataTable td {
         /* width:100% !important; */
-      font-size: 18px;
+      /* font-size: 18px; */
       text-align: justify;
       white-space: pre-wrap;
       word-wrap: normal;
-      width: 100px;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      /* width: 100px; */
+      /* font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; */
     }
 
 </style>
@@ -41,7 +41,7 @@
   
     <div class="card-body">
         
-            <table class="table table-bordered order-column personalia_pepanthan table-hover">
+            <table class="table personalia_pepanthan table-hover" style="border:2px solid rgb(159, 199, 197); overflow-x:auto;">
                 <thead>
                     <tr>
                         <th>No</th>

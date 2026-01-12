@@ -147,9 +147,9 @@ class KomisiController extends Controller
                 return $no++;
             })
             ->addColumn('action', function($row){
-                $btn = '<a href="'.url('/personalia/'.$row->id).'" class="edit btn btn-primary btn-sm" style ="width:100px;">Edit</a><br><br> ';
+                $btn = '<a href="'.url('/personalia/'.$row->id).'" class="edit btn bg-b;ur btn-sm" style ="width:100px;">Edit</a><br><br> ';
 
-                $btn .= '<a href="'.url('/personalia/delete/'.$row->id).'" onclick="return confirm(\'Anda yakin akan menghapus  '.'?\')" class="edit btn btn-danger btn-sm" style ="width:100px;">Hapus</a>';
+                $btn .= '<a href="'.url('/personalia/delete/'.$row->id).'" onclick="return confirm(\'Anda yakin akan menghapus  '.'?\')" class="edit btn bg-red btn-sm" style ="width:100px;">Hapus</a>';
                     return $btn;
             })
             ->rawColumns(['action'])
@@ -157,7 +157,7 @@ class KomisiController extends Controller
          }
         }
         // dd($pemasukan);
-        return view('komisi.detail.komisidetail', compact('det_komisi'));
+        return view('detail.komisidetail', compact('det_komisi'));
     }
 
     public function tambahDetail($id){
@@ -168,7 +168,7 @@ class KomisiController extends Controller
         $komisi  = Komisi::find($id);
         // dd($komisi);
         $kode =Kode::all();
-        return view('komisi.transaksi.tambah', compact('title','komisi','kode'));
+        return view('komisi.transaksi.tambah', compact('komisi','kode'));
 
     }
 
@@ -272,7 +272,8 @@ class KomisiController extends Controller
     public function indextable (Request $request){
         $komisi = Komisi::leftJoin('bidangs','komisis.id_bidang','=','bidangs.id')
         ->leftJoin('golongans','komisis.id_golongan','=','golongans.id')
-        ->select('bidangs.nama_bidang','golongans.nama_golongan','golongans.status_golongan','komisis.id','komisis.nama_komisi','komisis.detail_tugas','komisis.visi_misi');
+        ->select('bidangs.nama_bidang','golongans.nama_golongan','golongans.status_golongan','komisis.id','komisis.nama_komisi','komisis.detail_tugas','komisis.visi_misi')
+        ->where('id_bidang','!=',7);
 
         if($request->search['value']){
             $kata_kunci = $request->search['value'];
@@ -296,9 +297,9 @@ class KomisiController extends Controller
             $no = $index + $start + 1; 
             $row->no = $no;
             $encryptedId = Crypt::encrypt($row->id); 
-            $btn = '<a href="'.url('/komisi/'.$encryptedId).'" class="edit btn btn-primary btn-sm" style ="width:100px;">Edit</a>';
+            $btn = '<a href="'.url('/komisi/'.$encryptedId).'" class="edit btn bg-blue btn-sm" style ="width:100px;">Edit</a>';
             $btn .= '&nbsp';
-            $btn .= '<a href="#" data-id="'.$encryptedId.'" class="delete btn btn-danger btn-sm" style ="width:100px;">Hapus</a>';
+            $btn .= '<a href="#" data-id="'.$encryptedId.'" class="delete btn bg-red btn-sm" style ="width:100px;">Hapus</a>';
             $row->action = $btn;
             return $row; 
         });

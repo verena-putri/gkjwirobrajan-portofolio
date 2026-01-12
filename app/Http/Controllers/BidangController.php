@@ -52,9 +52,9 @@ class BidangController extends Controller
             $no = $index + $start + 1; 
             $row->no = $no; 
             $encryptedId = Crypt::encrypt($row->id); 
-            $btn = '<a href="'.url('/bidang/'.$encryptedId).'" class="edit btn btn-primary btn-sm" style="width:100px;">Edit</a>';
+            $btn = '<a href="'.url('/bidang/'.$encryptedId).'" class="edit btn bg-blue btn-sm" style="width:100px;">Edit</a>';
             $btn .= '&nbsp;';            
-            $btn .= '<a href="#" data-id="'.$encryptedId.'" class="delete btn btn-danger btn-sm" style="width:100px;">Hapus</a>';            
+            $btn .= '<a href="#" data-id="'.$encryptedId.'" class="delete btn bg-red btn-sm" style="width:100px;">Hapus</a>';            
             $row->action = $btn;
             return $row; // return row yang telah ditambahkan kolom 'no' dan 'action'
         });

@@ -54,9 +54,9 @@ class EvaluasiController extends Controller{
             $no = $index + $start + 1; 
             $row->no = $no; 
             $encryptedId = Crypt::encrypt($row->id); 
-            $btn = '<a href="' . url('/evaluasi/' . $encryptedId) . '" class="edit btn btn-primary btn-sm" style ="width:100px;">Edit</a>';
-            $btn .= '&nbsp';
-            $btn .= '<a href="#" data-id = "'.$encryptedId.'" class="delete btn btn-danger btn-sm" style ="width:100px;">Hapus</a>';
+            $btn = '<a href="' . url('/evaluasi/' . $encryptedId) . '" class="edit btn bg-blue btn-sm" style ="width:100px;margin-right:1px;">Edit</a>';
+            // $btn .= '&nbsp';
+            $btn .= '<a href="#" data-id = "'.$encryptedId.'" class="delete btn bg-red btn-sm" style ="width:100px;">Hapus</a>';
             $row->action = $btn;
             return $row;
         });
@@ -64,7 +64,7 @@ class EvaluasiController extends Controller{
         return response()->json([
             "draw" =>$request->draw,
             "recordsTotal"=>$countdata,
-            "recordsFilteres"=>$countdata,
+            "recordsFiltered"=>$countdata,
             "data"=>$evaluasi
         ]);
     }
@@ -108,8 +108,8 @@ class EvaluasiController extends Controller{
         }
 
         $checkKomisi = Evaluasi::where('id_komisi', $request->id_evaluasi)->first();
-        $checkHasil = Evaluasi::where('hasil_evaluasi', $request->hasil_evaluasi)->first();
-        $checkTahun = Evaluasi::where('tahun', $request->tahun)->first();
+        $checkHasil  = Evaluasi::where('hasil_evaluasi', $request->hasil_evaluasi)->first();
+        $checkTahun  = Evaluasi::where('tahun', $request->tahun)->first();
         if ($checkHasil && $checkTahun&& $checkKomisi) {
             if ($checkKode->id != $id) {
       

@@ -18,7 +18,7 @@ class DetailKomisiController extends Controller
         $title = "Laporan Keuangan Komisi";
         $komisi = Komisi::all();
 
-        return view('detail.index',compact('komisi'));
+        return view('detail.',compact('komisi'));
     }
 
     public function indextable(Request $request){

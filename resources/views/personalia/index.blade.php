@@ -6,17 +6,27 @@
 <link rel="stylesheet" href="{{ asset('assets/plugins/datatables-responsive/css/responsive.bootstrap4.min.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/plugins/datatables-buttons/css/buttons.bootstrap4.min.css') }}">
 <style>
-  table.dataTable th {
+  /* table.dataTable th {
   font-size: 18px;
   text-align: center;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-}
+} */
 table.dataTable td {
-  font-size: 18px;
+  /* font-size: 18px; */
   text-align: justify;
   white-space: pre-wrap;
   word-wrap: normal;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  /* font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; */
+}
+.table.dataTable thead th, .table.dataTable tbody td {
+    border-right: 1px solid  rgb(159, 199, 197) !important;
+}
+
+.bg-blue {
+    background-color: rgb(126, 161, 248);
+}
+.bg-red {
+    background-color: rgb(253, 118, 118);
 }
 </style>
 @endsection
@@ -68,7 +78,7 @@ table.dataTable td {
                 {{-- @if($errors->any())
                     {{ implode('', $errors->all('<div>:message</div>')) }}
                 @endif --}}
-                <table class="table table-bordered order-column personalia" style="width: 100%">
+                <table class="table personalia table-hover" style="border:2px solid rgb(159, 199, 197); overflow-x:auto;">
                     <thead>
                         <tr>
                             <th>ID</th>

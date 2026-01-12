@@ -12,8 +12,7 @@ use Illuminate\Support\Facades\DB;
 
 class MingguanController extends Controller
 {
-    public function laporan(Request $request)
-    {
+    public function laporan(Request $request){
         $tahun = $request->get('tahun_mingguan');
         $startDate = Carbon::create($tahun, 1, 1)->startOfWeek();
         $endDate = Carbon::create($tahun, 12, 31)->endOfWeek();

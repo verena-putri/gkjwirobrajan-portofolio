@@ -2,6 +2,9 @@
   .bg-blue {
     background-color: rgb(138, 171, 254);
   }
+  .bg-red {
+    background-color: rgb(253, 118, 118);
+}
   span{
     font-size:16px;
   }
@@ -47,18 +50,22 @@
       <li class="nav-item">
         <a class="nav-link {{ (Request::is('keuangan') ? 'active' : '') }} " href="{{ url('keuangan') }}">
             <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                <i style="font-size: 1rem;" class="fas fa-book ps-2 pe-2 text-center text-dark {{ (Request::is('keuangan') ? 'text-white' : 'text-dark') }} "></i>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="{{ (Request::is('bidang') ? 'white' : 'currentColor') }}" class="bi bi-diagram-3 {{ (Request::is('keuangan') ? 'text-white' : 'text-dark') }}" class="bi bi-book" viewBox="0 0 16 16">
+                <path d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783"/>
+              </svg>
             </div>
+        
             <span class="nav-link-text ms-1">Laporan Keuangan</span>
         </a>
-     </li>
+      </li>
      {{-- Kode Anggaran --}}
     
       <li class="nav-item pb-2">
         <a class="nav-link {{ (Request::is('kode') ? 'active' : '') }}" href="{{ url('kode') }}">
             <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                <i style="font-size: 1rem;" class="fas fa-lg fa-list-ul ps-2 pe-2 text-center text-dark {{ (Request::is('kode') ? 'text-white' : 'text-dark') }} " aria-hidden="true"></i>
-            </div>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="{{(Request::is('kode') ? 'white':'currentColor')}}" class="bi bi-alphabet-uppercase" viewBox="0 0 16 16">
+                <path d="M1.226 10.88H0l2.056-6.26h1.42l2.047 6.26h-1.29l-.48-1.61H1.707l-.48 1.61ZM2.76 5.818h-.054l-.75 2.532H3.51zm3.217 5.062V4.62h2.56c1.09 0 1.808.582 1.808 1.54 0 .762-.444 1.22-1.05 1.372v.055c.736.074 1.365.587 1.365 1.528 0 1.119-.89 1.766-2.133 1.766zM7.18 5.55v1.675h.8c.812 0 1.171-.308 1.171-.853 0-.51-.328-.822-.898-.822zm0 2.537V9.95h.903c.951 0 1.342-.312 1.342-.909 0-.591-.382-.954-1.095-.954zm5.089-.711v.775c0 1.156.49 1.803 1.347 1.803.705 0 1.163-.454 1.212-1.096H16v.12C15.942 10.173 14.95 11 13.607 11c-1.648 0-2.573-1.073-2.573-2.849v-.78c0-1.775.934-2.871 2.573-2.871 1.347 0 2.34.849 2.393 2.087v.115h-1.172c-.05-.665-.516-1.156-1.212-1.156-.849 0-1.347.67-1.347 1.83"/>
+              </svg>            </div>
             <span class="nav-link-text ms-1">Kode Anggaran</span>
         </a>
       </li>
@@ -99,8 +106,9 @@
       <li class="nav-item">
         <a class="nav-link {{ (Request::is('personalia')  ? 'active' : '') }}" href="{{ url('personalia') }}">
           <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-            <i style="font-size: 1rem;" class="fas fa-users ps-2 pe-2 text-center text-dark {{ (Request::is('personalia') ? 'text-white' : 'text-dark') }}"></i>
-          </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="{{(Request::is('personalia') ? 'white':'currentColor')}}" class="bi bi-people" viewBox="0 0 16 16">
+              <path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1zm-7.978-1L7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002-.014.002zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0M6.936 9.28a6 6 0 0 0-1.23-.247A7 7 0 0 0 5 9c-4 0-5 3-5 4q0 1 1 1h4.216A2.24 2.24 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816M4.92 10A5.5 5.5 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/>
+            </svg>          </div>
           <span class="nav-link-text ms-1">Personalia</span>
         </a>
       </li>
@@ -120,7 +128,7 @@
     
 
       {{-- Laporan Keuangan KOMISI --}}
-      <li class="nav-item">
+      {{-- <li class="nav-item">
         <a class="nav-link {{ (Request::is('detail') ? 'active' : '') }}" href="{{ url('detail') }}">
             <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="{{ (Request::is('detail') ? 'white' : 'currentColor') }}" class="bi bi-cash {{ (Request::is('detail') ? 'text-white' : 'text-dark') }}" viewBox="0 0 16 16">
@@ -130,7 +138,7 @@
             </div>
             <span class="nav-link-text ms-1">Laporan Keuangan</span>
         </a>
-      </li>
+      </li> --}}
 
 
       <li class="nav-item mt-2">
@@ -142,8 +150,9 @@
     <li class="nav-item">
       <a class="nav-link {{ (Request::is('pepanthan') ? 'active' : '') }}" href="{{ url('pepanthan') }}">
           <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-              <i class="fas fa-church fa-fw {{ (Request::is('pepanthan') ? 'text-white' : 'text-dark') }}"></i>
-          </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="{{(Request::is('pepanthan') ? 'white':'currentColor')}}" class="bi bi-house-door" viewBox="0 0 16 16">
+              <path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM2.5 14V7.707l5.5-5.5 5.5 5.5V14H10v-4a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5v4z"/>
+            </svg>          </div>
           <span class="nav-link-text ms-1 {{ (Request::is('pepanthan') ? 'text-dark' : 'text-dark') }}">PEPANTHAN</span>
       </a>
     </li>
@@ -152,15 +161,15 @@
       
       {{-- Wilayah --}}
       <li class="nav-item">
-        <a class="nav-link {{ (Request::is('detail') ? 'active' : '') }}" href="{{ url('detail') }}">
+        <a class="nav-link {{ (Request::is('wilayah') ? 'active' : '') }}" href="{{ url('wilayah') }}">
             <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-map" viewBox="0 0 16 16">
-                  <path fill-rule="evenodd" d="M15.817.113A.5.5 0 0 1 16 .5v14a.5.5 0 0 1-.402.49l-5 1a.5.5 0 0 1-.196 0L5.5 15.01l-4.902.98A.5.5 0 0 1 0 15.5v-14a.5.5 0 0 1 .402-.49l5-1a.5.5 0 0 1 .196 0L10.5.99l4.902-.98a.5.5 0 0 1 .415.103M10 1.91l-4-.8v12.98l4 .8zm1 12.98 4-.8V1.11l-4 .8zm-6-.8V1.11l-4 .8v12.98z"/>
-                </svg>
-            </div>
-            <span class="nav-link-text ms-1">WILAYAH</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="{{(Request::is('wilayah') ? 'white':'currentColor')}}" class="bi bi-pin-map" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M3.1 11.2a.5.5 0 0 1 .4-.2H6a.5.5 0 0 1 0 1H3.75L1.5 15h13l-2.25-3H10a.5.5 0 0 1 0-1h2.5a.5.5 0 0 1 .4.2l3 4a.5.5 0 0 1-.4.8H.5a.5.5 0 0 1-.4-.8z"/>
+                <path fill-rule="evenodd" d="M8 1a3 3 0 1 0 0 6 3 3 0 0 0 0-6M4 4a4 4 0 1 1 4.5 3.969V13.5a.5.5 0 0 1-1 0V7.97A4 4 0 0 1 4 3.999z"/>
+              </svg>            </div>
+            <span class="nav-link-text ms-1 {{ (Request::is('wilayah') ? 'text-dark' : 'text-dark') }}">Wilayah</span>
         </a>
-    </li>
+      </li>
     
     
 

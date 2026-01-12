@@ -28,6 +28,14 @@ label{
     position: sticky;
     right: 0;
 }
+.red-background {
+    background-color: rgb(248, 66, 0) !important;
+    color:white;
+}
+.red-soft-background{
+    background-color: rgb(103, 0, 0) !important;
+    color:white;
+}
 
 </style>
 @endsection

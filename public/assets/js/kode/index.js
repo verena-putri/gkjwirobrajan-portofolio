@@ -16,9 +16,17 @@ $(document).ready(function(){
     let table = $('.kode').DataTable({
         processing: true,
         serverSide: true,
-        scrollY: '700px',
+        // paging:true,
+        pageLength:10,
+        // ordering:false,
+        searching:true,
+        // scrollY: true,
         scrollX: true,
         scrollCollapse: true,
+        // autoWidth:true,
+        lengthMenu: [[5,10, 25, 50, 100, 200, 300, 400, 500, 1000, -1],
+        [5,10, 25, 50, 100, 200, 300, 400, 500, 1000,  "All"]],
+        // lengthChange:true,
         ajax: {
             url:"/api/kode",
             data: function(d){

@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="{{ asset('assets/plugins/datatables-responsive/css/responsive.bootstrap4.min.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/plugins/datatables-buttons/css/buttons.bootstrap4.min.css') }}">
 <style>
-  table.dataTable th {
+  /* table.dataTable th {
   font-size: 18px;
   text-align: center;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
@@ -17,6 +17,9 @@ table.dataTable td {
   white-space: pre-wrap;
   word-wrap: normal;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+} */
+.table.dataTable thead th, .table.dataTable tbody td {
+    border-right: 1px solid  rgb(159, 199, 197) !important;
 }
 </style>
 @endsection
@@ -29,7 +32,6 @@ table.dataTable td {
     var addSuccess = "{{ session()->get('Success') }}";
 </script>
 <script src="{{ asset('assets/plugins/toastr/toastr.min.js') }}"></script>
-<script src="https://cdn.datatables.net/1.10.16/js/jquery.dataTables.min.js"></script>
 <script src="{{ asset('assets/plugins/datatables/jquery.dataTables.min.js') }}"></script>
 <script src="{{ asset('assets/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js') }}"></script>
 <script src="{{ asset('assets/plugins/datatables-responsive/js/dataTables.responsive.min.js') }}"></script>
@@ -100,7 +102,7 @@ table.dataTable td {
                     </div>
                 </div>
             
-                <table class="table table-bordered order-column kode">
+                <table class="table table-hover kode" style="border:2px solid rgb(159, 199, 197);  overflow-x:auto;">
                     <thead>
                         <tr>
                             <th>No</th>

@@ -37,6 +37,10 @@ $(document).ready(function(){
             scrollY: true,
             scrollX: true,
             scrollCollapse: true,
+            pageLength:10,
+            lengthMenu: [[5,10, 25, 50, 100, 200, 300, 400, 500, 1000, -1],
+            [5,10, 25, 50, 100, 200, 300, 400, 500, 1000,  "All"]],
+            lengthChange:true,
             ajax: {
                 url: '/api/filter/tahunan',
                 data: function (d) {
@@ -103,21 +107,17 @@ $(document).ready(function(){
         }).columns.adjust();
     }
 
-    // Call the functions when the specific tab is shown
     $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
-        // Periksa apakah tab yang ditampilkan adalah tab 'laporan-tahunan'
         if ($(e.target).attr('href') === '#laporan-tahunan') {
             populateAnggaranKode(year);
         }
     });
 
-    // Event listener for year change
     $("#year").on('change',function(){
         year = $("#year").val();
         populateAnggaranKode(year);
     });
 
-    // Event listener for anggaranKode change
     $("#anggaranKode").on('change',function(){
         anggaranKode = $("#anggaranKode").val();
         if ($.fn.DataTable.isDataTable('.tahunan')) {

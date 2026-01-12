@@ -20,15 +20,17 @@
         <div class="col-md-4">
             <label>Kode Anggaran</label>
             <select id="kodeanggaran" class="form-control filter">
+                <option value="">Semua</option>
 
             </select>
         </div>
     </div>
     
     <div class="card-body">
-        <table class="table pemasukan" style="border:2px solid rgb(159, 199, 197); overflow-x:auto;">
+        <table class="table pemasukan" id="pemasukan" style="border:2px solid rgb(159, 199, 197); overflow-x:auto;">
             <thead>
                 <tr>
+                    <th>Button Fungsi RABG</th>
                     <th>No</th>
                     <th>Nama Komisi</th>
                     <th>Kode Anggaran</th>
@@ -39,7 +41,7 @@
                     <th>Jumlah</th>
                     <th>Persentase</th>
                     <th>Tahun</th>
-                    <th>Action</th>
+               
                 </tr>
             </thead>
         </table>

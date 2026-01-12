@@ -334,7 +334,7 @@ $tanggal_transaksi = isset($dataidTersier->tanggal_transaksi) ? Carbon::parse($d
                             <span id="penerima-error" class="error invalid-feedback">{{ $errors->first('penerima') }}</span>
                         @endif
                     </div>
-                    <div class="mb-3 w-45">
+                    {{-- <div class="mb-3 w-45">
                         <label for="formFileMultiple" class="form-label">Upload Bukti</label>
                         <input class="form-control" type="file" id="formFileMultiple" name="dokumen[]" multiple>
                     </div>
@@ -349,7 +349,7 @@ $tanggal_transaksi = isset($dataidTersier->tanggal_transaksi) ? Carbon::parse($d
                         @else
                             <p>Tidak ada file yang diunggah.</p>
                         @endif
-                    </div>
+                    </div> --}}
                   
 
                     <button type="submit" class="btn btn-primary">Simpan</button>

@@ -51,9 +51,9 @@ class KodeController extends Controller
             $no = $index + $start + 1; // hitung nomor urutan
             $row->no = $no; // tambahkan kolom nomor urutan ke setiap row
             $encryptedId = Crypt::encrypt($row->id); 
-            $btn = '<a href="'.url('/kode/'.$encryptedId).'" class="edit btn btn-primary btn-sm">Edit</a>';
+            $btn = '<a href="'.url('/kode/'.$encryptedId).'" class="edit btn bg-blue btn-sm">Edit</a>';
             $btn .= '&nbsp';
-            $btn .= '<a href="#" data-id="'.$encryptedId.'" class="delete_kode btn btn-danger btn-sm">Hapus</a>';
+            $btn .= '<a href="#" data-id="'.$encryptedId.'" class="delete_kode btn bg-red btn-sm">Hapus</a>';
             $row->action = $btn;
             // dd($row);
             return $row;
@@ -62,7 +62,7 @@ class KodeController extends Controller
         return response()->json([
             "draw" =>$request->draw,
             "recordsTotal"=>$countdata,
-            "recordsFilterd"=>$countdata,
+            "recordsFiltered"=>$countdata,
             "data"=>$kode
         ]);
     }

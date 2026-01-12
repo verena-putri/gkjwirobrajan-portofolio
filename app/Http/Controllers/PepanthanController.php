@@ -15,10 +15,6 @@ use App\Http\Requests\pepanthanRencanaRealisasiTambahRequest;
 use App\Http\Requests\pepanthanRencanaRealisasiUpdateRequest;
 use App\Http\Requests\pepanthanEvaluasiTambahRequest;
 use App\Http\Requests\pepanthanEvaluasiUpdateRequest;
-
-
-
-
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Crypt;
 use DataTables;
@@ -47,9 +43,9 @@ class PepanthanController extends Controller
                     $nama_komisi = Komisi::whereIn('id', $id_komisi)->pluck('nama_komisi')->implode(', ');
     
                     $encryptedId = Crypt::encrypt($row->id); 
-                    $btn = '<a href="'.url('/pepanthan/'.$encryptedId).'" class="edit btn btn-primary btn-sm" style="width: 100px;">Edit</a>';
-                    $btn .= '&nbsp';
-                    $btn .= '<a href="#" data-id="'.encrypt($row->id).'" class=" delete_pepanthan btn btn-danger btn-sm" style ="width:100px;">Hapus</a>';
+                    $btn = '<a href="'.url('/pepanthan/'.$encryptedId).'" class="edit btn bg-blue btn-sm" style="width: 100px;margin-right:2px;">Edit</a>';
+                    // $btn .= '&nbsp';
+                    $btn .= '<a href="#" data-id="'.encrypt($row->id).'" class=" delete_pepanthan btn bg-red btn-sm" style ="width:100px;">Hapus</a>';
                     $row->action = $btn;
                     $row->nama_komisi = $nama_komisi;
 
@@ -158,9 +154,9 @@ class PepanthanController extends Controller
             $row->no = $no;
             $nama_pepanthan = $row->pepanthan->nama_pepanthan;
             $encryptedId = Crypt::encrypt($row->id); 
-            $btn = '<a href="'.url('/personalia-pepanthan/'.$encryptedId).'" class="edit btn btn-primary btn-sm" style="width: 100px;">Edit</a>';
+            $btn = '<a href="'.url('/personalia-pepanthan/'.$encryptedId).'" class="edit btn bg-blue btn-sm" style="width: 100px;margin-right:2px;">Edit</a>';
             $btn .= '&nbsp';
-            $btn .= '<a href="#" data-id="'.encrypt($row->id).'" class="delete_personalia btn btn-danger btn-sm" style ="width:100px;">Hapus</a>';
+            $btn .= '<a href="#" data-id="'.encrypt($row->id).'" class="delete_personalia btn bg-red btn-sm" style ="width:100px;">Hapus</a>';
             $row->action = $btn;
             $row->nama_pepanthan = $nama_pepanthan;
             return $row; 
@@ -255,9 +251,9 @@ class PepanthanController extends Controller
             $row->no = $no;
             $nama_pepanthan = $row->pepanthan->nama_pepanthan;
             $encryptedId = Crypt::encrypt($row->id); 
-            $btn = '<a href="'.url('/rencana-realisasi-pepanthan/'.$encryptedId).'" class="edit btn btn-primary btn-sm" style="width: 100px;">Edit</a>';
+            $btn = '<a href="'.url('/rencana-realisasi-pepanthan/'.$encryptedId).'" class="edit btn bg-blue btn-sm" style="width: 100px;margin-right:2px;">Edit</a>';
             $btn .= '&nbsp';
-            $btn .= '<a href="#" data-id="'.encrypt($row->id).'" class="delete_rera btn btn-danger btn-sm" style ="width:100px;">Hapus</a>';
+            $btn .= '<a href="#" data-id="'.encrypt($row->id).'" class="delete_rera btn bg-red btn-sm" style ="width:100px;">Hapus</a>';
             $row->action = $btn;
             $row->nama_pepanthan = $nama_pepanthan;
             return $row; 

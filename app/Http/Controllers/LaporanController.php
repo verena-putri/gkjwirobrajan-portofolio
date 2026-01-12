@@ -149,6 +149,16 @@ class LaporanController extends Controller
 
                 $komisiA=Personalia::where('id_komisi',$id_komisi)->get();
 
+                $section->addText('VISI MISI', $titleFont);
+
+                $komisi=Komisi::where('id',$id_komisi)->get();
+          
+                 foreach ($komisi as $tugas_komisi) {
+                     $tugas = $tugas_komisi->visi_misi;
+                     $section->addText($tugas);
+                 }
+         
+
                 $sub_no=1;
                 $section->addText('1.'.$nomor.'.'.$sub_no.' '.'PERSONALIA TAHUN '.$tahun_laporan,$titleFont);
                 
@@ -2604,69 +2614,69 @@ class LaporanController extends Controller
              $kategori++;
         }
          
-        $section = $phpWord->addSection();
-        $section->addText(('BAB.VII'),$titleFont,$titleParagraphStyle,$customFont);
-        $section->addText(('RENCANA KEGIATAN PEPANTHAN DAN WILAYAH '),$titleFont,$titleParagraphStyle,$customFont);
-        $section->addText(('TAHUN '.$tahun_laporan+1),$titleFont,$titleParagraphStyle,$customFont);
+        // $section = $phpWord->addSection();
+        // $section->addText(('BAB.VII'),$titleFont,$titleParagraphStyle,$customFont);
+        // $section->addText(('RENCANA KEGIATAN PEPANTHAN DAN WILAYAH '),$titleFont,$titleParagraphStyle,$customFont);
+        // $section->addText(('TAHUN '.$tahun_laporan+1),$titleFont,$titleParagraphStyle,$customFont);
 
-        $section->addText('1. PEPANTHAN',$titleFont);
-        $pepanthan = Pepanthan::with('komisi')->get();
-        $angka= 1;
-        foreach ($pepanthan as $data){
-            $nama_komisi = '';
-            $komisi_ids = json_decode($data->id_komisi, true); 
-            $komisis = Komisi::whereIn('id', $komisi_ids)->get();
-            foreach ($komisis as $komisi) {
-                $nama_komisi .= $komisi->nama_komisi . ' & ';
-            }
-            $nama_komisi = rtrim($nama_komisi, ' & ');
-            $section->addText('1.'.$angka++." ".$data->nama_pepanthan." (".$nama_komisi.")" ,$titleFont);
+        // $section->addText('1. PEPANTHAN',$titleFont);
+        // $pepanthan = Pepanthan::with('komisi')->get();
+        // $angka= 1;
+        // foreach ($pepanthan as $data){
+        //     $nama_komisi = '';
+        //     $komisi_ids = json_decode($data->id_komisi, true); 
+        //     $komisis = Komisi::whereIn('id', $komisi_ids)->get();
+        //     foreach ($komisis as $komisi) {
+        //         $nama_komisi .= $komisi->nama_komisi . ' & ';
+        //     }
+        //     $nama_komisi = rtrim($nama_komisi, ' & ');
+        //     $section->addText('1.'.$angka++." ".$data->nama_pepanthan." (".$nama_komisi.")" ,$titleFont);
          
 
-                $currentYear = date("Y");
-                if ($tahun_laporan == $currentYear){
-                    $personalia = Personalia::where('tahun_akhir_jabatan',$tahun_laporan+1) 
-                    ->where('id_pepanthan',$data->id)
-                    ->orWhere('tahun_akhir_jabatan','Sampai Sekarang')->get();
+        //         $currentYear = date("Y");
+        //         if ($tahun_laporan == $currentYear){
+        //             $personalia = Personalia::where('tahun_akhir_jabatan',$tahun_laporan+1) 
+        //             ->where('id_pepanthan',$data->id)
+        //             ->orWhere('tahun_akhir_jabatan','Sampai Sekarang')->get();
 
-                }else{
-                    $personalia = PepanthanPersonalia::where('tahun_akhir_jabatan',$tahun_laporan+1)
-                    ->where('id_pepanthan',$data->id)
-                    ->get();
-                }
-                $nomor=1;
-                $section->addText('1.'.$angka.$nomor." Personalia Tahun ".$tahun_laporan+1,$titleFont);
+        //         }else{
+        //             $personalia = PepanthanPersonalia::where('tahun_akhir_jabatan',$tahun_laporan+1)
+        //             ->where('id_pepanthan',$data->id)
+        //             ->get();
+        //         }
+        //         $nomor=1;
+        //         $section->addText('1.'.$angka.$nomor." Personalia Tahun ".$tahun_laporan+1,$titleFont);
 
-            foreach ($personalia as $personalias){
-                $jabatan = $personalias['jabatan'];
-                $nama = $personalias['nama_personalia'];
-                $section->addText($jabatan . ': ' . $nama);
+        //     foreach ($personalia as $personalias){
+        //         $jabatan = $personalias['jabatan'];
+        //         $nama = $personalias['nama_personalia'];
+        //         $section->addText($jabatan . ': ' . $nama);
                        
-            }
+        //     }
 
-            $section->addText('1.'.$angka.$nomor."Rencana Kerja ".$tahun_laporan+1,$titleFont);
+        //     $section->addText('1.'.$angka.$nomor."Rencana Kerja ".$tahun_laporan+1,$titleFont);
 
-            $rencanarealisasi = PepanthanRencanaRealisasi::where('id_pepanthan',$data->id)->get();
-            $table = $section->addTable();
-            $table->addRow();
-            $table->addCell(2000,$tableStyle)->addText('No', ['bold' => true], ['alignment' => 'center']);
-            $table->addCell(5000,$tableStyle)->addText('Nama Kegiatan', ['bold' => true], ['alignment' => 'center']);
-            $table->addCell(5000,$tableStyle)->addText('Waktu', ['bold' => true], ['alignment' => 'center']);
-            $table->addCell(5000,$tableStyle)->addText('Keterangan', ['bold' => true], ['alignment' => 'center']);
-            $no=1;
+        //     $rencanarealisasi = PepanthanRencanaRealisasi::where('id_pepanthan',$data->id)->get();
+        //     $table = $section->addTable();
+        //     $table->addRow();
+        //     $table->addCell(2000,$tableStyle)->addText('No', ['bold' => true], ['alignment' => 'center']);
+        //     $table->addCell(5000,$tableStyle)->addText('Nama Kegiatan', ['bold' => true], ['alignment' => 'center']);
+        //     $table->addCell(5000,$tableStyle)->addText('Waktu', ['bold' => true], ['alignment' => 'center']);
+        //     $table->addCell(5000,$tableStyle)->addText('Keterangan', ['bold' => true], ['alignment' => 'center']);
+        //     $no=1;
 
-            foreach ($rencanarealisasi as $rencanarealisasis){
-                $table->addRow();
-                $table->addCell(2000, $tableStyle)->addText($no, null, ['alignment' => 'center']);
-                $table->addCell(5000, $tableStyle)->addText($rencanarealisasis->nama_kegiatan, ['alignment' => 'left']);
-                $table->addCell(5000, $tableStyle)->addText($rencanarealisasis->waktu,  ['alignment' => 'left']);
-                $table->addCell(5000, $tableStyle)->addText($rencanarealisasis->keterangan, ['alignment' => 'left']);
-
-
-            }
+        //     foreach ($rencanarealisasi as $rencanarealisasis){
+        //         $table->addRow();
+        //         $table->addCell(2000, $tableStyle)->addText($no, null, ['alignment' => 'center']);
+        //         $table->addCell(5000, $tableStyle)->addText($rencanarealisasis->nama_kegiatan, ['alignment' => 'left']);
+        //         $table->addCell(5000, $tableStyle)->addText($rencanarealisasis->waktu,  ['alignment' => 'left']);
+        //         $table->addCell(5000, $tableStyle)->addText($rencanarealisasis->keterangan, ['alignment' => 'left']);
 
 
-        }
+        //     }
+
+
+        // }
 
 
 

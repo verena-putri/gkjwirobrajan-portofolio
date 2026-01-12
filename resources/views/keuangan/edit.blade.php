@@ -1,44 +1,33 @@
-@extends('pelayanan.main-layout.main-layout')
+@extends('layouts.user_type.auth')
 @section('css_script_bottom')
 <link rel="stylesheet" href="{{ asset('admin-assets/plugins/toastr/toastr.min.css') }}">
 @endsection
 
 
-@section('content-header')
+@section('content')
 <div class="content-header">
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
                 <h2 class="page-header">{{$title}}</h2>
             </div>
-
-            <div class="col-sm-6">
-                <ol class="breadcrumb float-sm-right">
-                  <li class="breadcrumb-item"><a href="{{ route('pemasukan')}}">Transaksi</a></li>
-                  <li class="breadcrumb-item active">Form Edit</li>
-                </ol>
-            </div>
-            <!-- /.col-lg-12 -->
         </div>
 
     
     </div>
 </div>
-@endsection
 
-
-@section('body')
 <div class="row">
     <div class="col-12">
         <div class="card">
             <div class="card-body">
-                <a href={{url('/transaksi_keuangan/add'.$idS->id)}} class="tambah btn btn-primary btn-sm">Tambah</a>
-                <form method="POST" action="{{ route('updaterabg.pemasukan') }}">
+                {{-- <a href={{url('/transaksi_keuangan/add'.$idS->id)}} class="tambah btn btn-primary btn-sm">Tambah</a> --}}
+                <form method="POST" action="{{ route('update.rabg') }}">
                     <input type="hidden" name="_token" id="csrf-token" value="{{ Session::token() }}" />
-                    <input name="id_pemasukan" value="{{ $data->id }}" />
-                    <input name="id_sekunder"  value="{{ $idS->id }}" />
+                    <input type="hidden" name="id_pemasukan" value="{{ $data->id }}" />
+                    <input type="hidden" name="id_sekunder"  value="{{ $idS->id }}" />
                     
-                    <div class="form-group"  style="width:500px;">
+                    <div class="form-group"  style="width:500px;display:none;">
                         <label for="id_komisi">id Komisi</label>
                         <input type="text" name="id_komisi" class="form-control @error('id_komisi') is-invalid @enderror" id="id_komisi" value="{{ isset($data->id_komisi) ? $data->id_komisi :  old('id_komisi') }}" placeholder="id_komisi">
                         @if($errors->has('id_komisi'))
@@ -46,7 +35,7 @@
                         @endif
                     </div>
 
-                    <div class="form-group"  style="width:500px;"   >
+                    <div class="form-group"  style="width:500px; display:none;"   >
                         <label>Sumber</label>
                         <select name="asal_dana" class="form-control @error('asal_dana') is-invalid @enderror" id="asal_dana">
                             <option value="">--- Pilih ---</option>
@@ -54,7 +43,7 @@
                         </select>
                     </div>
 
-                    <div type = "hidden" class="form-group"  style="width:500px;"   >
+                    <div type = "hidden" class="form-group"  style="width:500px;display:none;"   >
                         <label>Status</label>
                         <select name="status" class="form-control @error('status') is-invalid @enderror" id="status">
                             <option value="">--- Pilih ---</option>
@@ -65,19 +54,31 @@
                         <div class="invalid-feedback">{{ $message }}</div>
                         @enderror --}}
                     </div>
-      
 
+                    {{-- Tahun Anggaran --}}
+                    <div class="form-group" style="width: 500px;">
+                        <label for="tahunSelect">Tahun Anggaran</label>
+                        <select name="tahun" class="form-control @error('tahun') is-invalid @enderror" id="tahunSelect" disabled>
+                            @for($tahun = 2019; $tahun <= date('Y') + 1; $tahun++)
+                                <option value="{{ $tahun }}" {{ isset($data->tahun) && $data->tahun == $tahun ? 'selected' : '' }}>{{ $tahun }}</option>
+                            @endfor
+                        </select>
+                        @if($errors->has('tahun'))
+                            <span id="tahun-error" class="error invalid-feedback">{{ $errors->first('tahun') }}</span>
+                        @endif
+                    </div>
+                    
                     {{-- Kode Anggaran --}}
-
-                    <div class="form-group"  style="width:500px;"   >
+                    
+                    <div class="form-group" style="width:500px;">
                         <label>Kode Anggaran</label>
-                        <select name="id_MA" class="form-control @error('id_MA') is-invalid @enderror" id="kode_anggaran">
+                        <select name="id_MA" class="form-control @error('id_MA') is-invalid @enderror" id="kode_anggaran" readonly>
                             <option value="">--- Pilih ---</option>
-
+                    
                             @foreach ($kode as $item)
                                 <option value="{{ $item->id }}"{{ old('id_MA', $data->id_MA) == $item->id ? 'selected' : null }} >{{ $item->kode_anggaran }} - {{$item->nama_anggaran}}</option>
-           
                             @endforeach         
+                            
                             @if($errors->has('id_MA'))
                                 <span id="id-MA-error" class="error invalid-feedback">{{ $errors->first('id_MA') }}</span>
                             @endif
@@ -86,14 +87,8 @@
                         <div class="invalid-feedback">{{ $message }}</div>
                         @enderror --}}
                     </div>
+                    
 
-                    <div class="form-group"  style="width:500px;"   >
-                        <label>Tahun Masuk</label>
-                        <input type="text" name="tahun" class="form-control @error('tahun') is-invalid @enderror" id="tahun" value="{{ isset($data->tahun) ? $data->tahun : old('tahun') }}" placeholder="Masukkan Tahun Pemasukan">
-                        @if($errors->has('tahun'))
-                            <span id="tahun-error" class="error invalid-feedback">{{ $errors->first('tahun') }}</span>
-                        @endif
-                    </div>
 
                    
                 
@@ -131,7 +126,7 @@
 
                     <div class="form-group"  style="width:500px;">
                         <label for="waktu">Waktu Rencana Anggaran</label>
-                        <input type="text" name="waktu" class="form-control @error('waktu') is-invalid @enderror" id="waktu" value="{{ isset($idS->waktu) ? $idS->waktu : old('waktu') }}" placeholder="Masukkan Waktu Kegiatan">
+                        <input type="text" name="waktu" class="form-control @error('waktu') is-invalid @enderror" id="waktu" value="{{ isset($data->waktu) ? $data->waktu : old('waktu') }}" placeholder="Masukkan Waktu Kegiatan">
                         @if($errors->has('waktu'))
                             <span id="waktu-error" class="error invalid-feedback">{{ $errors->first('waktu') }}</span>
                         @endif
@@ -156,7 +151,7 @@
                         <div class="input-group-prepend">
                         <span class="input-group-text">Rp</span>
                         </div>
-                        <input type="text" name="rabg_perubahan" class="form-control @error('rabg_perubahan') is-invalid @enderror jumlah" value="{{ isset($idS->rabg_perubahan) ? number_format($idS->rabg_perubahan, 0, ',', '.') : old('rabg_perubahan') }}" {{ $idS->rabg_perubahan != 0 ? 'readonly' : '' }} placeholder="Masukkan Jumlah RABG Perubahan">
+                        <input type="text" name="rabg_perubahan" class="form-control @error('rabg_perubahan') is-invalid @enderror jumlah" value="{{ isset($idS->rabg_perubahan) ? number_format($idS->rabg_perubahan, 0, ',', '.') : old('rabg_perubahan') }}" {{ $idS->rabg_perubahan}} placeholder="Masukkan Jumlah RABG Perubahan">
                         @if($errors->has('rabg_perubahan'))
                             <span id="rabg-perubahan-error" class="error invalid-feedback">{{ $errors->first('rabg_perubahan') }}</span>
                         @endif
@@ -174,28 +169,7 @@
                 </form>
             </div>
         </div>
-        <div class="card">
-            <div class="card-body" >
-                {{-- @if($errors->any())
-                    {{ implode('', $errors->all('<div>:message</div>')) }}
-                @endif --}}
-                <table class="table table-bordered order-column pemasukanTersier" style="width: 100%;">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Keterangan</th>
-                            <th>Jumlah</th>
-                            <th>Tanggal Transaksi</th>
-                            <th>Yang Menyerahkan</th>
-                            <th>Yang Menerima</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                    </tbody>
-                </table>
-            </div>
-        </div>
+        
     </div>
 </div>
 
